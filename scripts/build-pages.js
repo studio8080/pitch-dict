@@ -722,6 +722,7 @@ function updatesPage(lang) {
 
 /* ---------- 8) CSS ---------- */
 const css = `/* 生成物: scripts/build-pages.js が作成。直接編集しない */
+@import url("/pitch-watermark.css");
 :root{--bg:#EAF2FF;--panel:#fff;--ink:#111C36;--muted:#46577A;--accent:#FFC01E;--accentD:#E07C00;--cyan:#1E96E0;--r:18px;
   --round:"Zen Maru Gothic","Zen Kaku Gothic New","Hiragino Maru Gothic ProN",sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -864,6 +865,12 @@ function writePage(relDir, html) {
 
 // Top-page metadata edits do not change term content or its modification dates.
 // A placement-only update keeps the existing content, dates, URLs and CSS intact.
+if (process.argv.includes("--styles-only")) {
+  fs.writeFileSync(path.join(ROOT, "terms.css"), css);
+  console.log("Shared term stylesheet generated; pages and dates preserved.");
+  process.exit(0);
+}
+
 if (process.argv.includes("--ad-placements-only")) {
   for (const lang of ["ja", "en"]) for (const t of TERMS) {
     const file = path.join(ROOT, lang === "ja" ? "terms" : "en/terms", t.id, "index.html");

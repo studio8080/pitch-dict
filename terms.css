@@ -1,4 +1,5 @@
 /* 生成物: scripts/build-pages.js が作成。直接編集しない */
+@import url("/pitch-watermark.css");
 :root{--bg:#EAF2FF;--panel:#fff;--ink:#111C36;--muted:#46577A;--accent:#FFC01E;--accentD:#E07C00;--cyan:#1E96E0;--r:18px;
   --round:"Zen Maru Gothic","Zen Kaku Gothic New","Hiragino Maru Gothic ProN",sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}

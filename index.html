@@ -60,6 +60,7 @@
 <link rel="alternate icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FFE082'/%3E%3Cstop offset='.55' stop-color='%23FFC93C'/%3E%3Cstop offset='1' stop-color='%23FF9A3C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='46' height='46' rx='13' fill='url(%23g)'/%3E%3Cpath d='M5 27 h8 M3 32 h6 M7 22 h5' stroke='%230B1220' stroke-width='2.6' stroke-linecap='round' opacity='.8'/%3E%3Ccircle cx='27' cy='23' r='12.5' fill='%23fff' stroke='%230B1220' stroke-width='2.4'/%3E%3Cpolygon points='27,17.4 32.3,21.3 30.3,27.4 23.7,27.4 21.7,21.3' fill='%230B1220'/%3E%3Cpath d='M27 17.4 V11.6 M32.3 21.3 L38 19 M30.3 27.4 L34 32.6 M23.7 27.4 L20 32.6 M21.7 21.3 L16 19' stroke='%230B1220' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&family=Mochiy+Pop+One&family=Dela+Gothic+One&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/pitch-watermark.css">
 <style>
 :root{
   --bg:#EAF2FF;          /* デイゲームの空 */
@@ -754,7 +755,7 @@ footer{border-top:1px solid rgba(255,255,255,.2);padding:30px 0 44px;color:rgba(
 @media (prefers-reduced-motion:reduce){.hchar,.hhalo,.hwv,.hspk{animation:none}.hwv{opacity:.6}}
 /* ---------- 背景の透かし装飾 ---------- */
 .watermark{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.watermark .wmrows{position:absolute;inset:-14% -24%;display:flex;flex-direction:column;justify-content:center;gap:.7em;transform:rotate(-8deg)}
+.watermark .wmrows{position:absolute;inset:-14% -24%;display:flex;flex-direction:column;justify-content:center;gap:.7em}
 .wmrow{font-family:Oswald;font-weight:700;font-size:12.5vw;line-height:1;white-space:nowrap;text-align:center;
   color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.075);letter-spacing:.05em}
 .wmball{position:absolute;opacity:.07}

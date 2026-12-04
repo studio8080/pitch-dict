@@ -637,6 +637,7 @@ function enLanding() {
     <p class="taltlang"><a href="/" hreflang="ja">🇯🇵 日本語版はこちら →</a></p>
 
     <p class="tapp"><a class="tbtn" href="${indexPath("en")}">📚 Browse all ${n} terms →</a></p>
+    <p class="tapp"><a class="tbtn" href="https://play.google.com/store/apps/details?id=com.kokokikaku.pitch&amp;gl=JP&amp;hl=en">Android app on Google Play (Japan)</a></p>
 
     <section class="tstep">
       <h2>🔥 Trending in commentary and on social right now</h2>

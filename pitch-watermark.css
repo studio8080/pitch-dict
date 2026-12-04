@@ -1,0 +1,39 @@
+/* Decorative lettering stays behind the page and out of the interaction order. */
+.watermark[aria-hidden="true"] { display: block; }
+.watermark .wmball { display: none; }
+
+.watermark .wmrows,
+body:not(:has(> .watermark))::after {
+  transform: rotate(-15deg);
+  animation: pitch-watermark-drift 58s linear infinite alternate;
+}
+
+body:not(:has(> .watermark)) {
+  isolation: isolate;
+}
+
+body:not(:has(> .watermark))::after {
+  content: "PITCH DICTIONARY\A PITCH DICTIONARY\A PITCH DICTIONARY\A PITCH DICTIONARY" / "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  place-content: center;
+  pointer-events: none;
+  white-space: pre;
+  text-align: center;
+  font: 900 clamp(44px, 12vw, 164px) / 1.55 Oswald, "Zen Maru Gothic", sans-serif;
+  letter-spacing: .05em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, .09);
+}
+
+@keyframes pitch-watermark-drift {
+  from { transform: translate3d(-3.4vw, 1.4vh, 0) rotate(-15deg); }
+  to { transform: translate3d(3.4vw, -1.4vh, 0) rotate(-15deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .watermark .wmrows,
+  body:not(:has(> .watermark))::after { animation: none; }
+}

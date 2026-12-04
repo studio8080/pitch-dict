@@ -229,6 +229,14 @@ html[data-theme="dark"] .watchterms a:hover,html[data-theme="dark"] .watchterms 
   padding:0 3px;
 }
 .hero p{color:rgba(255,255,255,.92);font-size:16px;line-height:1.75;max-width:580px;margin:0 auto}
+.play-store-link{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:18px auto 0;
+  padding:6px 14px;border:1px solid #BFE7FD;border-radius:10px;background:#143968;
+  color:#F5FBFF;font-size:14px;font-weight:800;text-decoration:none;
+}
+.play-store-link:hover{background:#21558C}
+.play-store-link:focus-visible{outline:3px solid #FFD84D;outline-offset:3px}
+html[lang="en"] .play-store-link{display:none}
 
 /* ---------- trending ---------- */
 .trend{margin:26px 0 6px}
@@ -899,6 +907,8 @@ html[data-theme="dark"] .rel button:hover{background:#12294A}
       <div class="hero-demo-caption"><div><h3 id="heroTerm">ハイプレス</h3><p id="heroMeaning">敵陣の深い位置から、集団でボールを奪いに行く守備。</p><a id="heroMore" href="/terms/press/">この用語を詳しく →</a></div><img class="hero-mascot" src="/mascotc.webp" alt="実況ボールくん" width="92" height="87" decoding="async"></div>
       <div class="hero-choices" role="group" aria-label="図解の用語を選ぶ"><button type="button" data-hero-term="press" aria-pressed="true">ハイプレス</button><button type="button" data-hero-term="wallpass" aria-pressed="false">ワンツー</button><button type="button" data-hero-term="offside" aria-pressed="false">オフサイド</button></div>
     </div>
+    <a class="play-store-link" href="https://play.google.com/store/apps/details?id=com.kokokikaku.pitch&amp;gl=JP&amp;hl=ja">Android版をGoogle Playで見る</a>
+
     <div class="share">
       <span class="slbl">友だちにシェア：</span><a class="sbtn x" id="sh-x" target="_blank" rel="noopener noreferrer">𝕏 ポスト</a><a class="sbtn line" id="sh-line" target="_blank" rel="noopener noreferrer">💬 LINE</a><a class="sbtn fb" id="sh-fb" target="_blank" rel="noopener noreferrer">f シェア</a><button class="sbtn cp" id="sh-copy">🔗 リンクをコピー</button>
     </div>

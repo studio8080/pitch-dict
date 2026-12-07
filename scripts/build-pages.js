@@ -185,7 +185,9 @@ try { lastmod = execSync("git log -1 --format=%cs -- index.html", { cwd: ROOT })
 const CONTENT_UPDATED = {
   "terms/arrow": "2026-11-11",
   "terms/wallpass": "2026-11-11",
-  "terms/nearfar": "2026-11-24"
+  "terms/nearfar": "2026-11-24",
+  "terms/dogso": "2026-12-07",
+  "en/terms/dogso": "2026-12-07"
 };
 const previousMeta = new Map();
 for (const rel of ["terms", "en", "en/terms", "updates", "en/updates", ...TERMS.flatMap(t=>["terms/"+t.id,"en/terms/"+t.id])]) {
@@ -360,6 +362,26 @@ function termPage(t, lang) {
 
   // Search-intent refinements for existing pages; keep the visual glossary identity.
   const searchCopy = lang === "en" ? {
+    carry: {
+      title: 'Ball carrying in football: what is a carry? | Pitch Dictionary',
+      desc: 'A ball carry is when a player moves with the ball at their feet. See how a centre-back can carry into midfield, draw a defender out and open a passing lane.'
+    },
+    dogso: {
+      title: 'What is DOGSO in football? Red card and penalty decisions | Pitch Dictionary',
+      desc: 'DOGSO means denying a goal or an obvious goal-scoring opportunity. See what referees consider under IFAB Law 12 and when a penalty can mean a yellow card.'
+    },
+    nearfar: {
+      title: 'Near post vs far post in football: how to tell them apart | Pitch Dictionary',
+      desc: 'The near post is the goalpost closest to the player crossing the ball. The far post is the other one. See both positions on an animated football tactics board.'
+    },
+    halfspace: {
+      title: 'What is a half-space in football? See the five lanes | Pitch Dictionary',
+      desc: 'A half-space is the lane between the centre and a wing. See where the two half-spaces sit and why a player receiving there can open up passing angles.'
+    },
+    xg: {
+      title: 'What is xG in football? Expected goals explained | Pitch Dictionary',
+      desc: 'Expected goals (xG) estimates the chance of a shot becoming a goal. See how shot location and situation affect the estimate, and how to read xG in a match.'
+    },
     apt: {
       title: 'Actual Playing Time (APT) in football: meaning & calculation | PITCH DICTIONARY',
       desc: 'APT is the total time the ball is in play during a football match. See an illustrated calculation and how actual playing time differs from added time.'
@@ -384,6 +406,22 @@ function termPage(t, lang) {
       desc: 'Volante is Portuguese for "steering wheel": a defensive midfielder at the base of midfield who steers attack and defence. See the position on an animated board.'
     }
   }[t.id] : {
+    dogso: {
+      title: 'DOGSO（ドグソ）とは？退場と警告の違いを図解｜ピッチの辞書',
+      desc: 'DOGSOは反則でゴールや決定的な得点機会を阻止すること。審判が見る4つの観点と、PKが与えられた場面で警告になる条件を、IFAB競技規則に沿って解説します。'
+    },
+    layoff: {
+      title: 'サッカーのレイオフとは？落としのパスを動く図で解説｜ピッチの辞書',
+      desc: 'レイオフは前線で受けたボールを、後ろや斜め後ろから来る味方へ落とすパス。味方が前を向いたまま次のプレーへ移る動きを図解します。'
+    },
+    hattrick: {
+      title: 'ハットトリックとは？サッカーで同じ選手が1試合3得点｜ピッチの辞書',
+      desc: 'サッカーで同じ選手が1試合に3点を取ることをハットトリックと呼びます。3得点が連続する必要はありません。実況での使い方も紹介します。'
+    },
+    pressback: {
+      title: 'サッカーのプレスバックとは？後ろから追う守備を図解｜ピッチの辞書',
+      desc: 'プレスバックは、抜かれた選手が戻りながら、ボールを持つ相手に後ろや斜め後ろから圧力をかける守備。前からのプレスとの違いを図で確認できます。'
+    },
     nearfar: {
       title: 'サッカーのニアサイドとファーサイドの違い｜ポストの位置を図解',
       desc: 'クロスを上げる選手から見て、手前のゴールポスト側がニア、奥の側がファーです。クロスを上げるサイドが変わるとニアとファーも入れ替わります。動く戦術ボードで位置関係を確認できます。'
@@ -510,6 +548,8 @@ function termPage(t, lang) {
       <div class="tchips">${rel.map((r) => chip(r, lang)).join("")}</div>
     </section>` : ""}
 
+    ${acquisitionTerms[lang].includes(t.id) ? androidLink(lang) : ""}
+
     <div class="tshare">
       <span>${esc(u.share)}</span>
       <a class="sbtn x" href="${xUrl}" target="_blank" rel="noopener noreferrer">𝕏 Post</a>
@@ -533,6 +573,17 @@ function termPage(t, lang) {
   </aside>
 </main>
 ` + foot(lang);
+}
+
+const acquisitionTerms = {
+  ja: ["dogso", "layoff", "hattrick", "nearfar", "pressback"],
+  en: ["dogso", "nearfar", "halfspace", "xg", "carry"],
+};
+
+function androidLink(lang) {
+  const locale = lang === "ja" ? "gl=JP&amp;hl=ja" : "hl=en";
+  const label = lang === "ja" ? "ピッチの辞書 Android版をGoogle Playで見る" : "Get Pitch Dictionary for Android on Google Play";
+  return '<p class="tapp"><a class="tbtn" href="https://play.google.com/store/apps/details?id=com.kokokikaku.pitch&amp;' + locale + '">' + label + '</a></p>';
 }
 
 /* ---------- 6) 用語一覧ページ ---------- */
@@ -593,6 +644,7 @@ function indexPage(lang) {
       </ul>
     </section>`).join("\n")}
 
+    ${androidLink(lang)}
     <div class="affslot" data-aff="home" data-lang="${lang}" hidden></div>
   </article>
 </main>
@@ -605,8 +657,8 @@ function enLanding() {
   const url = abs("/en/");
   const altPath = "/";
   const altUrl = abs(altPath);
-  const title = 'PITCH DICTIONARY — Football terms with animated boards | Koko Kikaku';
-  const desc = `PITCH DICTIONARY by Koko Kikaku is a free visual glossary of ${n} football terms. Learn commentary, tactics, stats and Laws of the Game terms with short explanations and animated tactics boards. No sign-up.`;
+  const title = 'Football & Soccer Glossary with Animated Diagrams | Pitch Dictionary';
+  const desc = `Look up ${n} football and soccer terms, from offside and xG to the half-space. See each definition on an animated tactics board. Read free on the web or try the Android app.`;
   const jsonld = [
     {
       "@context": "https://schema.org", "@type": "WebSite", name: "PITCH DICTIONARY",
@@ -632,12 +684,12 @@ function enLanding() {
   return head({ lang, title, desc, url, altUrl, altPath, jsonld, ogType: "website" }) + `
 <main class="wrap tmain tindex">
   <article class="tarticle">
-    <h1>Football terms, visualized</h1>
+    <h1>Football and soccer terms, visualized</h1>
     <p class="tlead">Half-space? Negative transition? xG? You don't have to be a football buff. Every one of the <strong>${n} terms</strong> in this glossary comes with its own <strong>animated tactics board</strong>, so you can see what the words mean instead of just reading a definition.</p>
     <p class="taltlang"><a href="/" hreflang="ja">🇯🇵 日本語版はこちら →</a></p>
 
     <p class="tapp"><a class="tbtn" href="${indexPath("en")}">📚 Browse all ${n} terms →</a></p>
-    <p class="tapp"><a class="tbtn" href="https://play.google.com/store/apps/details?id=com.kokokikaku.pitch&amp;gl=JP&amp;hl=en">Android app on Google Play (Japan)</a></p>
+    ${androidLink(lang)}
 
     <section class="tstep">
       <h2>🔥 Trending in commentary and on social right now</h2>
@@ -914,6 +966,21 @@ if (process.argv.includes('--pitch-board-only')) {
     if (html !== previous) fs.writeFileSync(file, html);
   }
   console.log(`Interface styles: ${pages.size} pages, including ${count} 3D pitch pages`);
+  process.exit(0);
+}
+
+// Refresh the acquisition pages while leaving the other term pages untouched.
+if (process.argv.includes("--acquisition-only")) {
+  for (const lang of ["ja", "en"]) {
+    const termRoot = lang === "ja" ? "terms" : "en/terms";
+    writePage(termRoot, indexPage(lang));
+    for (const id of acquisitionTerms[lang]) {
+      const term = TERMS.find(item => item.id === id);
+      if (!term) throw new Error("Unknown acquisition term: " + id);
+      writePage(path.join(termRoot, id), termPage(term, lang));
+    }
+  }
+  writePage("en", enLanding());
   process.exit(0);
 }
 

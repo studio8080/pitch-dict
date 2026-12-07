@@ -1301,12 +1301,12 @@ const VIZ_TXT={
  "パスの瞬間、全員で一斉に前へ！":"At the pass, the line steps up as one!",
  "🚩 置き去り":"🚩 Stranded",
  "DFラインを意図的に上げて相手FWをオフサイドにする高等技術":"The art of stepping up the line to catch the FW offside",
- "「決定的な得点機会の阻止」＝一発退場":"‘Denying an obvious goal chance’ = straight red",
- "☑ ゴールまで近い距離での反則":"☑ Foul close to goal",
- "☑ プレーがゴールに向かっている":"☑ Play heading for goal",
- "☑ 守備側の人数が足りていない":"☑ Not enough defenders",
- "☑ ボールを扱える可能性があった":"☑ Could have played the ball",
- "↑ 4つすべて満たすと DOGSO（ドグソ）":"↑ Meet all four = DOGSO",
+ "DOGSOの判断で見る4つの観点":"Four considerations for DOGSO",
+ "・反則地点からゴールまでの距離":"• Distance from the offence to goal",
+ "・プレーが進んでいた方向":"• General direction of play",
+ "・攻撃側と守備側の位置・人数":"• Position and number of attackers and defenders",
+ "・ボールを保持・コントロールできる可能性":"• Likelihood of gaining or keeping control",
+ "↑ 状況を総合して決定機だったか判断":"↑ Consider these together to judge the chance",
  "ピッチ脇のモニター":"Pitch-side monitor",
  "ゴール・PK・退場・人違いの":"For goals, pens, reds, mistaken identity",
  "「はっきりした間違い」だけ介入":"Intervenes only on a ‘clear error’",
@@ -2043,16 +2043,17 @@ VIZ.offtrap=()=>pitch(`
   ${Txt(300,375,"DFラインを意図的に上げて相手FWをオフサイドにする高等技術",{size:12,col:"#BDE9FF"})}`);
 
 VIZ.dogso=()=>`<svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="94" y="52" width="130" height="190" rx="14" fill="#E8B933" transform="rotate(9 159 147)"/>
   <rect x="60" y="55" width="130" height="190" rx="14" fill="#E53935" transform="rotate(-8 125 150)" class="pulse" style="animation-duration:3s"/>
-  ${Txt(125,165,"RED",{size:26,col:"#fff"})}
-  ${Txt(390,60,"「決定的な得点機会の阻止」＝一発退場",{size:15,col:"#FFC9C9"})}
-  <g font-family="'Zen Kaku Gothic New',sans-serif" font-size="13.5" fill="#EAF0F7">
-    <text x="245" y="110">☑ ゴールまで近い距離での反則</text>
-    <text x="245" y="145">☑ プレーがゴールに向かっている</text>
-    <text x="245" y="180">☑ 守備側の人数が足りていない</text>
-    <text x="245" y="215">☑ ボールを扱える可能性があった</text>
+  ${Txt(125,165,"DOGSO",{size:19,col:"#fff"})}
+  ${Txt(390,60,"DOGSOの判断で見る4つの観点",{size:15,col:"#FFC9C9"})}
+  <g font-family="'Zen Kaku Gothic New',sans-serif" font-size="12.5" fill="#EAF0F7">
+    <text x="245" y="110">・反則地点からゴールまでの距離</text>
+    <text x="245" y="145">・プレーが進んでいた方向</text>
+    <text x="245" y="180">・攻撃側と守備側の位置・人数</text>
+    <text x="245" y="215">・ボールを保持・コントロールできる可能性</text>
   </g>
-  ${Txt(390,265,"↑ 4つすべて満たすと DOGSO（ドグソ）",{size:13,col:"#FFE9A8"})}
+  ${Txt(390,265,"↑ 状況を総合して決定機だったか判断",{size:13,col:"#FFE9A8"})}
 </svg>`;
 
 VIZ.var=()=>`<svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg">

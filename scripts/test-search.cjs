@@ -66,6 +66,7 @@ test('all generated term pages preserve canonical/hreflang, readable definitions
     const newDate=objects.find(o=>o['@type']==='Article').dateModified;
     if(lang==='ja'&&['arrow','wallpass'].includes(term.id))assert.equal(newDate,'2026-11-11');
     else if(lang==='ja'&&term.id==='nearfar')assert.equal(newDate,'2026-11-24');
+    else if(term.id==='dogso')assert.equal(newDate,'2026-12-07');
     else assert.equal(newDate,oldDate,'unrelated content date changed: '+relative);
   }
 });

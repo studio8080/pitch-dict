@@ -23,8 +23,9 @@
  *
  * ⚠️ ASSETS に載せたファイルを増減したら CACHE のバージョンを上げること。
  */
-const CACHE = "pitch-v15";
+const CACHE = "pitch-v16-store-badges";
 const ASSETS = [
+  "/assets/store-badges/app-store-ja.svg", "/assets/store-badges/google-play-ja.png",
   "/", "/index.html", "/mascotc.webp", "/icon.svg",
   "/icon-512.png", "/manifest.json", "/og-v2.png",
   "/terms.css", "/pitch-watermark.css", "/affiliates.js?v=20261111b", "/ask-chatgpt.js?v=3", "/terms/", "/404.html",

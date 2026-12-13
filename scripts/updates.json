@@ -1,6 +1,21 @@
 {
-  "modified": "2026-12-04",
+  "modified": "2026-12-13",
   "entries": [
+    {
+      "date": "2026-12-13",
+      "ja": {
+        "title": "アプリを探しやすい公式ストアボタンを追加しました",
+        "items": [
+          "日本語トップページにApp StoreとGoogle Playの公式バッジを並べました。お使いの端末に合わせて、ピッチの辞書のアプリ掲載ページへ進めます。"
+        ]
+      },
+      "en": {
+        "title": "Official store badges added to the Japanese homepage",
+        "items": [
+          "The Japanese homepage now has official App Store and Google Play badges linking directly to Pitch Dictionary. Choose the store for your device."
+        ]
+      }
+    },
     {
       "date": "2026-12-04",
       "ja": {

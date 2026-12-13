@@ -797,6 +797,17 @@ html[data-theme="dark"] .usage{background:#0E1E3A}
 html[data-theme="dark"] .usage .who{color:#6EC1FF}
 html[data-theme="dark"] .rel button{background:#0E1E3A;color:#7CCBFF;border-color:rgba(80,170,255,.35)}
 html[data-theme="dark"] .rel button:hover{background:#12294A}
+a.koko-brand{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;flex:none;gap:7px;width:auto;min-height:46px;padding:3px 11px 3px 4px;background:#fff;border:1px solid #dbc598;border-radius:13px;box-shadow:0 2px 0 #704d1712;text-decoration:none}
+a.koko-brand img{display:block;object-fit:contain;max-width:none;margin:0}
+a.koko-brand img:first-child{width:40px;height:40px;border-radius:9px}
+a.koko-brand img:last-child{width:81px;height:auto}
+a.koko-brand:hover{border-color:#ad7815;box-shadow:0 2px 6px #704d1726}
+a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+ a.koko-brand img:first-child{transition:transform .18s ease}
+ a.koko-brand:is(:hover,:focus-visible) img:first-child{transform:translateY(-2px) rotate(-6deg)}
+}
+@media print{a.koko-brand{display:none!important}}
 </style>
 <link rel="stylesheet" href="/polish.css?v=20261111b">
 <link rel="stylesheet" href="/pitch-interface.css?v=2">
@@ -995,7 +1006,7 @@ html[data-theme="dark"] .rel button:hover{background:#12294A}
       <h4>ここ企画（kokokikaku）</h4>
       <span class="cmotto">「店のしごと、少しだけ軽くする。」</span>
       <p>京都拠点・全国対応。個人事業主や街の小さなお店のための、AI活用・デジタル化/DX支援の企画室です。ホームページ制作やWEBプレゼンス強化から、予約・在庫・メール・タスクの自動化まで——ITが苦手でも大丈夫。「ちゃんと現場で回る仕組み」をあなたの隣で一緒につくります。このアプリもそんな“つくる楽しさ”から生まれました。</p>
-      <a class="cbtn" href="https://kokokikaku.com/" target="_blank" rel="noopener">ここ企画のサイトを見る →</a>
+      <a class="koko-brand" href="https://kokokikaku.com/" target="_blank" rel="noopener"><img src="/assets/brand/koko-mascot.webp" alt="" width="40" height="40"><img src="/assets/brand/koko-wordmark.webp" alt="ここ企画" width="81" height="33"></a>
       <p class="cother"><span class="lbl">ほかにつくっているもの：</span>
         <a class="o1" href="https://misefits.kokokikaku.com/" target="_blank" rel="noopener">MiseFits（店舗レイアウト）</a><span class="sep">・</span>
         <a class="o2" href="https://menufits.kokokikaku.com/" target="_blank" rel="noopener">MenuFits（飲食店のメニュー表）</a></p>
@@ -3960,7 +3971,7 @@ function applyLang(l){
   var vh=_qs(".vzhint");if(vh)vh.textContent=T.vzhint;
   var cm=_qs(".company .cmotto");if(cm)cm.textContent=T.cmotto;
   var cd=_qs(".company p");if(cd)cd.textContent=T.cdesc;
-  var cb=_qs(".company .cbtn");if(cb)cb.textContent=T.cbtn;
+  var cb=_qs(".company .koko-brand");if(cb)cb.setAttribute("aria-label",T.cbtn);
   var ol=_qs(".company .cother .lbl");if(ol)ol.textContent=T.cotherLbl;
   var o1=_qs(".company .cother .o1");if(o1)o1.textContent=T.cother1;
   var o2=_qs(".company .cother .o2");if(o2)o2.textContent=T.cother2;

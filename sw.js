@@ -23,8 +23,9 @@
  *
  * ⚠️ ASSETS に載せたファイルを増減したら CACHE のバージョンを上げること。
  */
-const CACHE = "pitch-v16-store-badges";
+const CACHE = "pitch-v17-company";
 const ASSETS = [
+  "/assets/brand/koko-mascot.webp", "/assets/brand/koko-wordmark.webp",
   "/assets/store-badges/app-store-ja.svg", "/assets/store-badges/google-play-ja.png",
   "/", "/index.html", "/mascotc.webp", "/icon.svg",
   "/icon-512.png", "/manifest.json", "/og-v2.png",

@@ -327,7 +327,7 @@ function foot(lang, { showUpdates = false, includeAffiliates = true } = {}) {
       <a href="${indexPath(lang)}">${esc(u.glossary)}</a>${showUpdates ? `\n      <a href="${lang === "ja" ? "/updates/" : "/en/updates/"}">${lang === "ja" ? "更新情報" : "Updates"}</a>` : ""}
       <a href="/privacy.html${lang === "en" ? "#en" : ""}">${esc(u.privacy)}</a>
       <a href="https://docs.google.com/forms/d/e/1FAIpQLSeqM293xJzyK9ft7QF4lvvim8A679jueHyFA1YDXeUypalYwA/viewform" target="_blank" rel="noopener">${esc(u.contact)}</a>
-      <a href="https://kokokikaku.com/" target="_blank" rel="noopener">${esc(u.company)}</a>
+      ${showUpdates ? `<a class="koko-brand" href="https://kokokikaku.com/" target="_blank" rel="noopener"><img src="/assets/brand/koko-mascot.webp" alt="" width="40" height="40"><img src="/assets/brand/koko-wordmark.webp" alt="Koko Kikaku" width="81" height="33"></a>` : `<a href="https://kokokikaku.com/" target="_blank" rel="noopener">${esc(u.company)}</a>`}
     </nav>
     <p class="tfnote">${u.footNote}</p>
     <p class="tfcopy">© 2026 ${esc(u.company)} / ${esc(u.brand)}</p>

@@ -214,7 +214,7 @@ const UI = {
     footNote: "図解はすべてオリジナルの戦術ボードで表現しています（実際の試合映像・写真は使用していません）。<br>本サイトにはアフィリエイト広告（PR）を含む場合があります。",
     crumbHome: "ピッチの辞書", crumbGlossary: "用語一覧",
     vizCap: "オリジナルの戦術ボードで図解（青＝注目チーム／赤＝相手、攻撃方向は左→右）。ボードは自動で動きます。",
-    appBtn: (n) => `⚽ アプリ版で拡大して見る（他の${n}語もタップで図解）`,
+    appBtn: (n) => `Webで図を拡大する（ほか${n}語も見る）`,
     share: "この用語をシェア：",
     prevNext: "前後の用語",
     asideTitle: (label, n) => `${label} の用語（${n}語）`,
@@ -231,7 +231,7 @@ const UI = {
     footNote: "All diagrams are original tactics-board illustrations. No real match footage or photographs are used.<br>This site may contain affiliate advertising (PR).",
     crumbHome: "PITCH DICTIONARY", crumbGlossary: "All terms",
     vizCap: "An original tactics board (blue = the team in focus, red = the opponent; attacking left to right). The board animates on its own.",
-    appBtn: (n) => `⚽ Open the interactive version (${n} more terms, each with its own board)`,
+    appBtn: (n) => `⚽ Enlarge on the web (${n} more terms, each with its own board)`,
     share: "Share this term:",
     prevNext: "Previous and next term",
     asideTitle: (label, n) => `${label} (${n} terms)`,
@@ -410,6 +410,14 @@ function termPage(t, lang) {
       title: 'DOGSO（ドグソ）とは？退場と警告の違いを図解｜ピッチの辞書',
       desc: 'DOGSOは反則でゴールや決定的な得点機会を阻止すること。審判が見る4つの観点と、PKが与えられた場面で警告になる条件を、IFAB競技規則に沿って解説します。'
     },
+    midshot: {
+      title: 'サッカーのミドルシュートとは？どこから打つかを図解｜ピッチの辞書',
+      desc: 'ミドルシュートはペナルティーエリアの外から狙うシュート。打つ位置を図で確認し、ゴール前を固める相手にミドルが効く理由を解説します。'
+    },
+    supersub: {
+      title: 'サッカーのスーパーサブとは？途中出場で流れを変える役割を図解｜ピッチの辞書',
+      desc: 'スーパーサブは、試合の途中から出場して流れを変える切り札の選手。疲れが見える相手にどう仕掛けるのか、交代後の動きを図で紹介します。'
+    },
     layoff: {
       title: 'サッカーのレイオフとは？落としのパスを動く図で解説｜ピッチの辞書',
       desc: 'レイオフは前線で受けたボールを、後ろや斜め後ろから来る味方へ落とすパス。味方が前を向いたまま次のプレーへ移る動きを図解します。'
@@ -548,7 +556,7 @@ function termPage(t, lang) {
       <div class="tchips">${rel.map((r) => chip(r, lang)).join("")}</div>
     </section>` : ""}
 
-    ${acquisitionTerms[lang].includes(t.id) ? androidLink(lang) : ""}
+    ${storeLinks(lang)}
 
     <div class="tshare">
       <span>${esc(u.share)}</span>
@@ -575,15 +583,17 @@ function termPage(t, lang) {
 ` + foot(lang);
 }
 
-const acquisitionTerms = {
-  ja: ["dogso", "layoff", "hattrick", "nearfar", "pressback"],
-  en: ["dogso", "nearfar", "halfspace", "xg", "carry"],
-};
-
-function androidLink(lang) {
-  const locale = lang === "ja" ? "gl=JP&amp;hl=ja" : "hl=en";
-  const label = lang === "ja" ? "ピッチの辞書 Android版をGoogle Playで見る" : "Get Pitch Dictionary for Android on Google Play";
-  return '<p class="tapp"><a class="tbtn" href="https://play.google.com/store/apps/details?id=com.kokokikaku.pitch&amp;' + locale + '">' + label + '</a></p>';
+// Keep store artwork in sync with the Japanese home page.
+function storeLinks(lang) {
+  if (lang === "ja") {
+    const nav = src.match(/<nav class="store-badges"[^>]*>[\s\S]*?<\/nav>/);
+    if (!nav) throw new Error("Missing home page store links");
+    return nav[0].replace('class="store-badges"', 'class="term-stores"');
+  }
+  return `<nav class="term-stores" aria-label="Get Pitch Dictionary">
+      <a href="https://play.google.com/store/apps/details?id=com.kokokikaku.pitch&amp;hl=en">Google Play</a>
+      <a href="https://apps.apple.com/jp/app/id6794986070">App Store (Japan only)</a>
+    </nav>`;
 }
 
 /* ---------- 6) 用語一覧ページ ---------- */
@@ -644,7 +654,7 @@ function indexPage(lang) {
       </ul>
     </section>`).join("\n")}
 
-    ${androidLink(lang)}
+    ${storeLinks(lang)}
     <div class="affslot" data-aff="home" data-lang="${lang}" hidden></div>
   </article>
 </main>
@@ -689,7 +699,7 @@ function enLanding() {
     <p class="taltlang"><a href="/" hreflang="ja">🇯🇵 日本語版はこちら →</a></p>
 
     <p class="tapp"><a class="tbtn" href="${indexPath("en")}">📚 Browse all ${n} terms →</a></p>
-    ${androidLink(lang)}
+    ${storeLinks(lang)}
 
     <section class="tstep">
       <h2>🔥 Trending in commentary and on social right now</h2>
@@ -826,6 +836,10 @@ h1 small{font-size:.5em;color:var(--muted);font-weight:700}
 ${vizCss}
 .viz{margin-top:4px}
 .vizcap{font-size:13px;color:var(--muted);text-align:center;margin-top:8px;line-height:1.65}
+.term-stores{display:flex;align-items:center;justify-content:center;gap:24px;padding:12px;flex-wrap:wrap;margin:18px auto}
+.term-stores a{display:inline-flex;align-items:center;min-height:48px;border-radius:7px;flex:none;font-weight:800}
+.term-stores img{display:block;height:48px;width:auto}
+.term-stores a:focus-visible{outline:3px solid currentColor;outline-offset:5px}
 .tapp{text-align:center;margin-top:12px}
 .tbtn{display:inline-block;font-weight:900;color:#12203C;text-decoration:none;font-size:14.5px;background:linear-gradient(92deg,#FFDA6A,#FFC01E);border:2px solid #12203C;padding:10px 20px;border-radius:999px;box-shadow:0 4px 0 #12203C;transition:transform .12s}
 .tbtn:hover{transform:translateY(-2px)}
@@ -969,12 +983,13 @@ if (process.argv.includes('--pitch-board-only')) {
   process.exit(0);
 }
 
-// Refresh the acquisition pages while leaving the other term pages untouched.
+// Refresh store links on all term pages without removing other generated files.
 if (process.argv.includes("--acquisition-only")) {
+  fs.writeFileSync(path.join(ROOT, "terms.css"), css);
   for (const lang of ["ja", "en"]) {
     const termRoot = lang === "ja" ? "terms" : "en/terms";
     writePage(termRoot, indexPage(lang));
-    for (const id of acquisitionTerms[lang]) {
+    for (const id of TERMS.map(t => t.id)) {
       const term = TERMS.find(item => item.id === id);
       if (!term) throw new Error("Unknown acquisition term: " + id);
       writePage(path.join(termRoot, id), termPage(term, lang));

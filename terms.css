@@ -55,6 +55,10 @@ h1 small{font-size:.5em;color:var(--muted);font-weight:700}
 .viz svg{width:100%;height:auto;display:block}
 .viz{margin-top:4px}
 .vizcap{font-size:13px;color:var(--muted);text-align:center;margin-top:8px;line-height:1.65}
+.term-stores{display:flex;align-items:center;justify-content:center;gap:24px;padding:12px;flex-wrap:wrap;margin:18px auto}
+.term-stores a{display:inline-flex;align-items:center;min-height:48px;border-radius:7px;flex:none;font-weight:800}
+.term-stores img{display:block;height:48px;width:auto}
+.term-stores a:focus-visible{outline:3px solid currentColor;outline-offset:5px}
 .tapp{text-align:center;margin-top:12px}
 .tbtn{display:inline-block;font-weight:900;color:#12203C;text-decoration:none;font-size:14.5px;background:linear-gradient(92deg,#FFDA6A,#FFC01E);border:2px solid #12203C;padding:10px 20px;border-radius:999px;box-shadow:0 4px 0 #12203C;transition:transform .12s}
 .tbtn:hover{transform:translateY(-2px)}

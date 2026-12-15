@@ -1198,8 +1198,8 @@ const VIZ_TXT={
  "奪い返しに行くか、急いで帰るか——ここが一番危ない時間":"Win it back or get back — the most dangerous moment",
  "奪った瞬間！":"The moment you win it!",
  "相手が整う前に、全員が一気に前へ（＝ショートカウンターの合図）":"All forward before they're set (= short-counter cue)",
- "失った直後、全員で即・囲い込み！":"Right after losing it, swarm at once!",
- "「奪われた直後の相手」は攻め残りでいちばん無防備":"A team just after winning it is most exposed",
+ "失ったら、近くの選手が寄せる":"The nearest player presses right away",
+ "周りの味方はパスの通り道をふさぐ":"Teammates close off passing lanes",
  "相手が来ても…":"Even as they press…",
  "GKから短いパスで丁寧に前進。慌てて蹴らないのが現代流":"Advance patiently with short passes from the GK — no panic hoofs",
  "片側に人を集めて数的優位 → 一気に逆へ展開":"Overload one side → switch it to the far side",
@@ -1342,10 +1342,10 @@ const VIZ_TXT={
  "実はファン・ダイクを":"He was actually",
  "ブロックする役割だった":"there to block Van Dijk",
  "“ラッキー”に見えて、全員が役割を果たした設計図どおりの得点":"Looks ‘lucky,’ but a by-the-blueprint goal with every role played",
- "⭕ 肩と肩＝正当":"⭕ Shoulder to shoulder = fair",
- "❌ 手で押す・背後から＝ファウル":"❌ Push with hands / from behind = foul",
- "「コンタクトの強さで上回った」＝正当な体のぶつけ合いで勝った":"‘Won the physical battle’ = a fair shoulder-to-shoulder win",
- "サッカーは接触OKのスポーツ。ただし「肩・ボールへのプレー」が条件":"Contact is OK — shoulder to shoulder, playing the ball",
+ "正当な例：横に並んで競る":"Example: fair challenge",
+ "反則の例：強く突き飛ばす":"Foul: a forceful shove",
+ "二人ともボールに足が届く？":"Can both players reach the ball?",
+ "肩同士でも、不用意なチャージは反則":"Even shoulder to shoulder, a careless charge is a foul",
  "見せかけの動き（おとり）":"A decoy move",
  "本命はこっち！":"The real target is here!",
  "練習場で仕込んだサインプレー。「デザインされたFK/CK」と呼ばれる":"A routine drilled in training — a ‘designed FK/CK’",
@@ -1714,8 +1714,8 @@ VIZ.gegen=()=>pitch(`
   ${P(275,255,"a","mv","--dx:60px;--dy:-40px")}
   ${P(440,130,"a","mv","--dx:-55px;--dy:35px")}
   ${P(450,250,"a","mv","--dx:-60px;--dy:-35px")}
-  ${Txt(360,90,"失った直後、全員で即・囲い込み！",{col:"#FFE9A8",size:13})}
-  ${Txt(300,375,"「奪われた直後の相手」は攻め残りでいちばん無防備",{size:12.5,col:"#FFE9A8"})}`);
+  ${Txt(360,90,"失ったら、近くの選手が寄せる",{col:"#FFE9A8",size:13})}
+  ${Txt(300,375,"周りの味方はパスの通り道をふさぐ",{size:12.5,col:"#FFE9A8"})}`);
 
 VIZ.storming=()=>pitch(`
   <path d="M120 250 Q280 60 420 150" fill="none" stroke="#fff" stroke-width="2.5" class="dash"/>
@@ -2200,13 +2200,13 @@ VIZ.polyvalent=()=>pitch(`
   ${Txt(300,375,"1人で何役もこなせる万能選手。ベンチ枠の節約にもなる監督の味方",{size:12,col:"#FFE9A8"})}`);
 
 VIZ.physcontact=()=>pitch(`
-  ${Txt(190,90,"⭕ 肩と肩＝正当",{col:"#B8F5D5",size:13})}
+  ${Txt(190,90,"正当な例：横に並んで競る",{col:"#B8F5D5",size:13})}
   ${P(165,160,"a","mv","--dx:12px;--t:1.8s")}${P(215,160,"b","mv","--dx:-12px;--t:1.8s")}${Ball(190,185)}
-  ${Txt(430,90,"❌ 手で押す・背後から＝ファウル",{col:"#FFC9C9",size:13})}
+  ${Txt(430,90,"反則の例：強く突き飛ばす",{col:"#FFC9C9",size:13})}
   ${P(405,160,"a")}${P(455,160,"b")}
   ${Arr(420,150,442,152,{col:"#FF6B6B",dash:false})}
-  ${Txt(300,290,"「コンタクトの強さで上回った」＝正当な体のぶつけ合いで勝った",{size:12.5,col:"#FFE9A8"})}
-  ${Txt(300,375,"サッカーは接触OKのスポーツ。ただし「肩・ボールへのプレー」が条件",{size:12,col:"#FFE9A8"})}`);
+  ${Txt(300,290,"二人ともボールに足が届く？",{size:12.5,col:"#FFE9A8"})}
+  ${Txt(300,375,"肩同士でも、不用意なチャージは反則",{size:12,col:"#FFE9A8"})}`);
 
 VIZ.designed=()=>pitch(`
   ${Ball(350,120)}${P(335,110,"a")}
@@ -2732,9 +2732,9 @@ const TERMS=[
  use:{who:"コラムではこう書かれる",text:"「ポジトラで最初にランを開始するのは常に右WG。奪う前から走る準備をしている」"},
  viz:"positrans",rel:["negatrans","press"]},
 {id:"gegen",name:"ゲーゲンプレス（カウンタープレス）",kana:"げーげんぷれす",en:"Gegenpressing",cat:"column",lvl:2,
- one:"ボールを失った直後、その場で即座に奪い返しに行く戦術。",
- catch:"「失ったら、5秒以内に全員でタコ殴りにして取り返す」",
- why:"奪い返した位置はゴールに近く、相手は攻めに転じようとして無防備。クロップいわく<b>「どんな司令塔も、良いゲーゲンプレスにはかなわない」</b>——どんなパサーより良い位置にボールを届けてくれるから。ネガトラの回答例のひとつです。",
+ one:"ボールを失った直後に、近くの選手が連動して奪い返そうとする守備。",
+ catch:"ボールを奪われたら、すぐ近くの味方と一緒に奪い返しに行く。",
+ why:"ボールを失った直後、近くの選手が相手に寄せ、味方が<b>パスの通り道をふさぎます</b>。すぐに奪い返せなくても、相手が前に出せなければカウンターを遅らせられます。ハイプレスは<b>相手ゴールの近くで</b>追う守備。ゲーゲンプレスは場所を問わず、<b>失った直後に</b>追う守備です。<a href='https://www.fifatrainingcentre.com/en/practice/elite-sessions/transition-to-defending/preparing-and-executing-counter-pressing.php'>FIFAによる練習例（英語）</a>",
  use:{who:"コラムではこう書かれる",text:"「ロスト後のゲーゲンプレスが機能し、敵陣でのボール回収から2点目が生まれた」"},
  viz:"gegen",rel:["negatrans","press","storming"]},
 {id:"buildup",name:"ビルドアップ",kana:"びるどあっぷ",en:"Build-up",cat:"column",lvl:1,
@@ -3012,9 +3012,9 @@ const TERMS=[
  use:{who:"SNSではこう擦られる",text:"「鎌田の1ミリｗ ボールが頭に乗ってるみたいな写真になってるの面白すぎる」"},
  viz:"kamada1mm",rel:["designed","mitoma1mm","zonal"]},
 {id:"physcontact",name:"フィジカルコンタクト",kana:"ふぃじかるこんたくと",en:"Physical Contact",cat:"live",lvl:1,
- one:"体のぶつけ合い。肩と肩の正当な接触はサッカーの一部。",
- catch:"「サッカーは接触OK。ただし“肩で、ボールに向かって”が条件」",
- why:"「コンタクトが強い」「コンタクトで負けない」は褒め言葉。<b>肩同士のチャージは正当</b>ですが、手で押す・背後から倒す・ボールと無関係な接触はファウルです。この境界線が分かると、審判の笛に納得できる場面が増えます。",
+ one:"ボールを競り合うときなどに、選手同士の体が触れ合うこと。",
+ catch:"競り合いで体が触れること。肩と肩でも反則になることがあります。",
+ why:"まず<b>ボールまでの距離</b>と<b>当たり方</b>を見ます。どちらも足を伸ばせばボールに届き、腕を体に寄せ、必要以上の力を使わずに横から競るのは、正当なプレーの一例です。肩同士でも、不用意に、無謀に、または過剰な力で相手にチャージすれば反則です。<a href='https://www.theifab.com/laws/latest/fouls-and-misconduct/'>IFAB競技規則 第12条</a>",
  use:{who:"解説ではこう聞こえる",text:"「今のは正当なショルダーチャージですね。コンタクトの強さで上回りました」"},
  viz:"physcontact",rel:["duel","intensity","hand"]},
 {id:"designed",name:"デザインされた（セットプレー）",kana:"でざいんされた",en:"Designed Set Piece",cat:"live",lvl:2,
@@ -3616,7 +3616,7 @@ const TR_EN={
  falsesb:{one:"A full-back who plays in central midfield rather than out wide.",catch:"“A hidden defensive midfielder disguised as a full-back.”",why:"An extra body in midfield stabilises build-up and <b>doubles as insurance against counters</b> — two birds, one stone. Guardiola popularised it at Bayern with Lahm and Alaba; now standard kit at top clubs.",who:"Columns put it",text:"“Tucking the left-back inside as an inverted full-back has made them far more resilient to counters when they lose the ball.”"},
  negatrans:{one:"The moment of switching from attack to defence.",catch:"“The most defenceless few seconds — right after losing the ball.”",why:"Mid-attack the players are committed forward and the shape is a mess. <b>Many goals are conceded in these seconds.</b> Counter-press to win it back, or retreat fast — designing this transition is a team's lifeline. In Japan it's often just called “the switch.”",who:"Columns put it",text:"“This team's strength is transition speed: their recovery rate within 5 seconds of losing it is the league's best.”"},
  positrans:{one:"The moment of switching from defence to attack.",catch:"“A few-second bonus window that opens the instant you win it.”",why:"Right after winning it <b>the opponent's shape is broken too</b>, so getting forward fast makes a short counter bite. Teams drilled in “win it, three passes, shot” all start their runs at once — and it's beautiful to watch.",who:"Columns put it",text:"“In transition it's always the right winger who starts the first run — ready to sprint before the ball is even won.”"},
- gegen:{one:"Immediately swarming to win the ball back on the spot after losing it.",catch:"“Lose it, then within 5 seconds mob them to get it straight back.”",why:"You win it back near goal while the opponent is defenceless, trying to switch to attack. As Klopp put it, <b>“no playmaker in the world can be as good as a good gegenpressing situation”</b> — it gets the ball into better positions than any passer could. One answer to the negative transition.",who:"Columns put it",text:"“Their gegenpress after losing the ball clicked, and the second goal came from a high recovery.”"},
+ gegen:{one:"Gegenpressing, or counter-pressing, is a coordinated attempt to win the ball back immediately after losing it.",catch:"The team presses together as soon as it loses the ball.",why:"The nearest player presses the opponent on the ball while teammates <b>close off passing lanes</b>. Even if they do not regain possession straight away, they can slow down a counter-attack. A high press takes place <b>near the opposing goal</b>. A counter-press starts <b>as soon as possession is lost</b>, anywhere on the pitch. <a href='https://www.fifatrainingcentre.com/en/practice/elite-sessions/transition-to-defending/preparing-and-executing-counter-pressing.php'>FIFA training example</a>.",who:"Columns put it",text:"“Their gegenpress after losing the ball clicked, and the second goal came from a high recovery.”"},
  buildup:{one:"Constructing the attack by passing out from the GK and defenders.",catch:"“Build the house of attack carefully from the ground floor.”",why:"“It's risky, just hoof it!” used to be common sense; now <b>play through the press with passes and vast space opens ahead</b>. Watch the keeper's footwork and the centre-backs carrying the ball to read a team's philosophy.",who:"Analysts say",text:"“Building patiently from the back — the keeper is one of the players creating an overload.”"},
  overload:{one:"Deliberately gathering players in one area to outnumber the opponent there.",catch:"“Create a traffic jam on one side to leave the other wide open.”",why:"Stack bodies and passes flow on the crowded side, drawing opponents in. Then <b>switch it all to the far side</b>, where it's a 1v1 or totally free. “Overload to isolate” is the golden pattern for unlocking a defence.",who:"Columns put it",text:"“They compress the block with a right-side overload, leaving the far-side left winger isolated.”"},
  layoff:{one:"A forward receiving a pass into feet and knocking it short to a runner from behind.",catch:"“A wall pass: play it in, lay it off, and a third man facing goal carries it on.”",why:"A forward with his back to goal can't turn, but <b>the player taking the lay-off is already facing forward</b>. The moment defenders bite on the ball, another player breaks out facing goal — very hard to stop.",who:"Columns put it",text:"“Triggered by a ball into the striker's feet and a lay-off, the No.8 accelerates to break between the lines.”"},
@@ -3661,7 +3661,7 @@ const TR_EN={
  adv:{one:"Not blowing for a foul when letting play go on favours the team that was fouled.",catch:"“Even on a foul, if playing on is better, the game isn't stopped.”",why:"Sometimes stopping play <b>actually rescues the fouling team</b>. So the ref sweeps both arms forward — “play on!” He can also go back and show a card once the attack is over.",who:"On the call you'll hear",text:"“He's fouled — advantage! Play carries on!”"},
  golasso:{one:"A stunning goal that makes you shout out loud.",catch:"“No explanation needed — a ‘work of art’ that gets everyone on their feet.”",why:"From Spanish golazo (a huge goal). A knuckleball from distance, a crisp volley, a mazy solo run — <b>the form doesn't matter, only that the goal is a class apart</b>. On social media, “absolute golazo” is the standard praise.",who:"On the call / on social media",text:"“Whoaaa, it's in! GOLAZO!! An outrageous goal!”"},
  kamada1mm:{one:"The equaliser vs the Netherlands at the 2026 WC that grazed Kamada's head by a millimetre.",catch:"“Just a ‘1mm’ touch on the head — yet all by design.”",why:"From Ito's corner, Ogawa's header just grazed Kamada's head and went in. It looks lucky, but Kamada was <b>blocking Van Dijk to free a team-mate</b>. It came from a designed set piece — and, echoing ‘Mitoma's 1mm’ at the 2022 World Cup, it went viral on social media.",who:"On social media",text:"“Kamada's 1mm lol — the photo makes it look like the ball's sitting on his head, too funny.”"},
- physcontact:{one:"Bodying up. Fair shoulder-to-shoulder contact is part of football.",catch:"“Contact is fine — as long as it's shoulder to shoulder, going for the ball.”",why:"“Never gets knocked off the ball” is praise. <b>A shoulder-to-shoulder charge is legal</b>, but pushing with the hands, hauling someone down from behind, or contact unrelated to the ball is a foul. Learn this line and more of the ref's whistles make sense.",who:"Analysts say",text:"“That was a fair shoulder charge — he simply won the physical battle.”"},
+ physcontact:{one:"Physical contact is when players touch, for example as they compete for the ball.",catch:"Players make contact as they compete. Even a shoulder charge can be a foul.",why:"Watch <b>how close the ball is</b> and <b>how the players challenge</b>. If both can reach the ball with a stretch of the leg, they can fairly compete side by side with their arms tucked in and no more force than necessary. Even a shoulder charge is a foul if it is careless, reckless or uses excessive force. <a href='https://www.theifab.com/laws/latest/fouls-and-misconduct/'>IFAB Law 12</a>.",who:"Analysts say",text:"“That was a fair shoulder charge — he simply won the physical battle.”"},
  designed:{one:"A free kick or corner routine, drilled in training, that breaks a defence down.",catch:"“Not on-the-spot inspiration — a ‘blueprint’ drawn on the training ground.”",why:"Decoy runs, blockers, the real target runner — <b>a scripted play with a role for everyone</b>. Clubs increasingly hire set-piece coaches. “That was designed” is the highest praise.",who:"Analysts say",text:"“That corner was fully designed — two blockers at the near post, and the real target at the far.”"},
  arrow:{one:"The direction a player's momentum and weight are pointing.",catch:"“The way the body faces = an ‘arrow.’ Get wrong-footed and you can't stop.”",why:"“The moment their arrow points forward, go in behind,” “break the arrow” — a commentary staple. A person <b>can't suddenly move against the way they're already moving</b>, so going against the arrow — wrong-footing your man — is the essence of the duel.",who:"Analysts say",text:"“The moment the full-back's arrow pointed forward, they exploited the space in behind him perfectly.”"},
  intercept:{one:"Reading an opponent's pass and cutting it out.",catch:"“The art of ‘reading’ a pass and getting into its path first.”",why:"No tackle, zero foul risk, and <b>you win it already facing forward</b> — the tastiest way to win the ball. Players with many interceptions are anticipation machines. Much the same as “cutting out” a pass.",who:"On the call you'll hear",text:"“He read it! Interception straight into a counter!”"},

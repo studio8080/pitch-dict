@@ -183,6 +183,10 @@ try { lastmod = execSync("git log -1 --format=%cs -- index.html", { cwd: ROOT })
 
 // UI/search fixes do not revise every term's explanation. Preserve its known content date.
 const CONTENT_UPDATED = {
+  "terms/physcontact": "2026-12-15",
+  "en/terms/physcontact": "2026-12-15",
+  "terms/gegen": "2026-12-15",
+  "en/terms/gegen": "2026-12-15",
   "terms/arrow": "2026-11-11",
   "terms/wallpass": "2026-11-11",
   "terms/nearfar": "2026-11-24",
@@ -362,6 +366,14 @@ function termPage(t, lang) {
 
   // Search-intent refinements for existing pages; keep the visual glossary identity.
   const searchCopy = lang === "en" ? {
+    physcontact: {
+      title: "Physical contact in football: when is a shoulder charge a foul? | Pitch Dictionary",
+      desc: "See how the distance to the ball and the force of a challenge help distinguish a fair shoulder charge from a foul under IFAB Law 12."
+    },
+    gegen: {
+      title: "What is Gegenpressing? Counter-pressing vs a high press | Pitch Dictionary",
+      desc: "Gegenpressing means trying to regain the ball immediately after losing it. Watch players block passing lanes and compare counter-pressing with a high press."
+    },
     carry: {
       title: 'Ball carrying in football: what is a carry? | Pitch Dictionary',
       desc: 'A ball carry is when a player moves with the ball at their feet. See how a centre-back can carry into midfield, draw a defender out and open a passing lane.'
@@ -406,6 +418,14 @@ function termPage(t, lang) {
       desc: 'Volante is Portuguese for "steering wheel": a defensive midfielder at the base of midfield who steers attack and defence. See the position on an animated board.'
     }
   }[t.id] : {
+    physcontact: {
+      title: "フィジカルコンタクトとは？肩の接触と反則の違い｜ピッチの辞書",
+      desc: "サッカーのフィジカルコンタクトは、競り合いなどで選手の体が触れ合うこと。肩同士でも反則になるのはどんなときか、ボールとの距離と当たり方を図で見比べます。"
+    },
+    gegen: {
+      title: "ゲーゲンプレスとは？ハイプレスとの違いを図解｜ピッチの辞書",
+      desc: "ゲーゲンプレス（カウンタープレス）は、ボールを失った直後に奪い返そうとする守備。相手に寄せる選手とパスコースをふさぐ選手の動き、ハイプレスとの違いを解説します。"
+    },
     dogso: {
       title: 'DOGSO（ドグソ）とは？退場と警告の違いを図解｜ピッチの辞書',
       desc: 'DOGSOは反則でゴールや決定的な得点機会を阻止すること。審判が見る4つの観点と、PKが与えられた場面で警告になる条件を、IFAB競技規則に沿って解説します。'

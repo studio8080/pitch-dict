@@ -67,6 +67,7 @@ test('all generated term pages preserve canonical/hreflang, readable definitions
     if(lang==='ja'&&['arrow','wallpass'].includes(term.id))assert.equal(newDate,'2026-11-11');
     else if(lang==='ja'&&term.id==='nearfar')assert.equal(newDate,'2026-11-24');
     else if(term.id==='dogso')assert.equal(newDate,'2026-12-07');
+    else if(['physcontact','gegen'].includes(term.id))assert.equal(newDate,'2026-12-15');
     else assert.equal(newDate,oldDate,'unrelated content date changed: '+relative);
   }
 });
@@ -88,4 +89,22 @@ test('sitemap keeps all 243 canonical pages and matches the published privacy up
   const policy=fs.readFileSync(path.join(root,'privacy.html'),'utf8');
   const dates=[...policy.matchAll(/<time datetime="(\d{4}-\d{2}-\d{2})"/g)].map(match=>match[1]);
   assert.deepEqual(dates,[privacyDate[1],privacyDate[1]]);
+});
+
+test('contact and counter-pressing keep the rule and the tactical examples distinct in both languages',()=>{
+  const cases=[
+    ['physcontact','フィジカルコンタクトとは','theifab.com/laws/latest/fouls-and-misconduct/',/不用意なチャージは反則/,/careless charge is a foul/],
+    ['gegen','ゲーゲンプレスとは','fifatrainingcentre.com/',/パスの通り道をふさぐ/,/close off passing lanes/],
+  ];
+  for (const [id,query,ref,jaCaption,enCaption] of cases) {
+    assert.equal(find(query)[0],id);
+    for(const lang of ['ja','en']){
+      const relative=(lang==='ja'?'terms/':'en/terms/')+id+'/index.html';
+      const html=fs.readFileSync(path.join(root,relative),'utf8');
+      const diagram=html.match(/data-viz-key="[^"]+">\s*(<svg[^>]+>[\s\S]*?<\/svg>)/)[1];
+      assert.match(diagram,lang==='ja'?jaCaption:enCaption);
+      assert.ok(html.match(/<p class="why">([\s\S]*?)<\/p>/)[1].includes(ref));
+      assert.doesNotMatch(html,/肩と肩＝正当|肩同士のチャージは正当|背後から＝ファウル|Shoulder to shoulder = fair|from behind = foul|5秒以内に全員|within 5 seconds mob/i);
+    }
+  }
 });

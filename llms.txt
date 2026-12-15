@@ -31,7 +31,7 @@
 - [Inverted Full-back](https://pitch.kokokikaku.com/en/terms/falsesb/): A full-back who plays in central midfield rather than out wide.
 - [Negative Transition](https://pitch.kokokikaku.com/en/terms/negatrans/): The moment of switching from attack to defence.
 - [Positive Transition](https://pitch.kokokikaku.com/en/terms/positrans/): The moment of switching from defence to attack.
-- [Gegenpressing](https://pitch.kokokikaku.com/en/terms/gegen/): Immediately swarming to win the ball back on the spot after losing it.
+- [Gegenpressing](https://pitch.kokokikaku.com/en/terms/gegen/): Gegenpressing, or counter-pressing, is a coordinated attempt to win the ball back immediately after losing it.
 - [Build-up](https://pitch.kokokikaku.com/en/terms/buildup/): Constructing the attack by passing out from the GK and defenders.
 - [Overload](https://pitch.kokokikaku.com/en/terms/overload/): Deliberately gathering players in one area to outnumber the opponent there.
 - [Lay-off](https://pitch.kokokikaku.com/en/terms/layoff/): A forward receiving a pass into feet and knocking it short to a runner from behind.
@@ -76,7 +76,7 @@
 - [Advantage](https://pitch.kokokikaku.com/en/terms/adv/): Not blowing for a foul when letting play go on favours the team that was fouled.
 - [Golazo](https://pitch.kokokikaku.com/en/terms/golasso/): A stunning goal that makes you shout out loud.
 - [Kamada's 1mm](https://pitch.kokokikaku.com/en/terms/kamada1mm/): The equaliser vs the Netherlands at the 2026 WC that grazed Kamada's head by a millimetre.
-- [Physical Contact](https://pitch.kokokikaku.com/en/terms/physcontact/): Bodying up. Fair shoulder-to-shoulder contact is part of football.
+- [Physical Contact](https://pitch.kokokikaku.com/en/terms/physcontact/): Physical contact is when players touch, for example as they compete for the ball.
 - [Designed Set Piece](https://pitch.kokokikaku.com/en/terms/designed/): A free kick or corner routine, drilled in training, that breaks a defence down.
 - [Momentum Arrow](https://pitch.kokokikaku.com/en/terms/arrow/): The direction a player's momentum and weight are pointing.
 - [Interception](https://pitch.kokokikaku.com/en/terms/intercept/): Reading an opponent's pass and cutting it out.
@@ -152,7 +152,7 @@
 - [偽サイドバック](https://pitch.kokokikaku.com/terms/falsesb/): SBがサイドではなく中盤中央に入ってプレーすること。
 - [ネガティブトランジション](https://pitch.kokokikaku.com/terms/negatrans/): 「攻撃→守備」への切り替えの瞬間のこと。
 - [ポジティブトランジション](https://pitch.kokokikaku.com/terms/positrans/): 「守備→攻撃」への切り替えの瞬間のこと。
-- [ゲーゲンプレス](https://pitch.kokokikaku.com/terms/gegen/): ボールを失った直後、その場で即座に奪い返しに行く戦術。
+- [ゲーゲンプレス](https://pitch.kokokikaku.com/terms/gegen/): ボールを失った直後に、近くの選手が連動して奪い返そうとする守備。
 - [ビルドアップ](https://pitch.kokokikaku.com/terms/buildup/): GKやDFから、パスをつないで攻撃を組み立てること。
 - [オーバーロード](https://pitch.kokokikaku.com/terms/overload/): ピッチの一部にわざと人を集めて、数的優位を作ること。
 - [レイオフ](https://pitch.kokokikaku.com/terms/layoff/): 縦パスを受けたFWが、後ろから走り込む味方に短く落とすこと。
@@ -197,7 +197,7 @@
 - [アドバンテージ](https://pitch.kokokikaku.com/terms/adv/): 反則があっても、流した方が攻撃側に有利なら笛を吹かないこと。
 - [ゴラッソ](https://pitch.kokokikaku.com/terms/golasso/): 思わず叫んでしまうレベルのスーパーゴール。
 - [鎌田の1ミリ](https://pitch.kokokikaku.com/terms/kamada1mm/): 2026年W杯オランダ戦、鎌田の頭を1ミリかすめて決まった同点弾。
-- [フィジカルコンタクト](https://pitch.kokokikaku.com/terms/physcontact/): 体のぶつけ合い。肩と肩の正当な接触はサッカーの一部。
+- [フィジカルコンタクト](https://pitch.kokokikaku.com/terms/physcontact/): ボールを競り合うときなどに、選手同士の体が触れ合うこと。
 - [デザインされた](https://pitch.kokokikaku.com/terms/designed/): 練習で仕込んだサインプレーで崩すFK・CKのこと。
 - [攻守の矢印](https://pitch.kokokikaku.com/terms/arrow/): 選手の勢い・重心が向いている方向のこと。
 - [インターセプト](https://pitch.kokokikaku.com/terms/intercept/): 相手のパスを途中で読み切って奪うこと。

@@ -234,7 +234,10 @@ html[data-theme="dark"] .watchterms a:hover,html[data-theme="dark"] .watchterms 
 .store-badges a{display:block;flex:none;border-radius:7px}
 .store-badges img{display:block;width:auto;height:48px}
 .store-badges a:focus-visible{outline:3px solid #FFD84D;outline-offset:5px}
-html[lang="en"] .store-badges{display:none}
+html[lang="en"] .store-badges:not(.store-badges-en){display:none}
+.store-badges-en{display:none}
+html[lang="en"] .store-badges-en{display:flex}
+.store-badges-en a{border:1px solid currentColor;padding:10px 14px;text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- trending ---------- */
 .trend{margin:26px 0 6px}
@@ -923,6 +926,9 @@ a.koko-brand:focus-visible{outline:3px solid #1160ac;outline-offset:2px}
       <a href="https://play.google.com/store/apps/details?id=com.kokokikaku.pitch&amp;gl=JP&amp;hl=ja" aria-label="ピッチの辞書をGoogle Playで見る">
         <img src="/assets/store-badges/google-play-ja.png" alt="Google Playで手に入れよう" width="270" height="80" decoding="async">
       </a>
+    </nav>
+    <nav class="store-badges store-badges-en" lang="en" aria-label="Pitch Dictionary for Android">
+      <a href="https://play.google.com/store/apps/details?id=com.kokokikaku.pitch&amp;hl=en">Find Pitch Dictionary on Google Play</a>
     </nav>
 
     <div class="share">

@@ -473,7 +473,8 @@ function termPage(t, lang) {
       desc: '飲水タイムは英語で Hydration Break（drinks break とも）。猛暑の試合で前後半に1回ずつ設けられる約1分の給水休憩のこと。実況での使われ方と、試合の流れへの影響を図解。'
     }
   }[t.id] || null;
-  const title = searchCopy ? searchCopy.title : lang === "ja"
+  const title = lang === "ja" && t.id === "golasso" ? "ゴラッソとは？スーパーゴールの意味と使い方｜ピッチの辞書"
+    : searchCopy ? searchCopy.title : lang === "ja"
     ? `${sn}とは？意味をサッカー戦術ボードで3秒図解｜ピッチの辞書`
     : `${whatIs(sn)} ${sn} in football? Explained with a moving tactics board | PITCH DICTIONARY`;
   const desc = searchCopy ? searchCopy.desc : lang === "ja"
@@ -534,7 +535,7 @@ function termPage(t, lang) {
   ];
 
   const leadHtml = lang === "ja"
-    ? `<strong>${esc(sn)}とは</strong>、${esc(one)}`
+    ? `<strong>${esc(sn)}とは</strong>、${esc(t.id === "golasso" ? "無回転ミドルや鮮やかなボレーなど、思わず声が出るようなスーパーゴールのことです。" : one)}`
     : `<strong>${esc(sn)}</strong> — ${esc(one)}`;
 
   return head({ lang, title, desc, url, altUrl, altPath, jsonld, includeVizControls: animatedViz, includePitchBoard: pitchBoard }) + `

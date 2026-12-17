@@ -775,6 +775,16 @@ function enLanding() {
 }
 
 /* Public updates describe released Web features only; the two pages share one source. */
+function updateTermLink(entry, lang) {
+  if (entry.relatedTerm === undefined) return "";
+  const id = entry.relatedTerm;
+  if (typeof id !== "string" || !/^[a-z0-9-]+$/.test(id) || !TERMS.some(term => term.id === id)) {
+    throw new Error("更新情報の関連用語が辞書に見つかりません");
+  }
+  const label = lang === "en" ? "Read the dictionary entry (Japanese)" : "用語ページを読む";
+  return `<p><a href="${termPath(id, "ja")}" hreflang="ja">${esc(label)}</a></p>`;
+}
+
 function updatesPage(lang) {
   const en = lang === "en";
   const name = en ? "Updates" : "更新情報";
@@ -795,7 +805,7 @@ function updatesPage(lang) {
     <p class="tlead">${en ? "Changes already released on the website, listed by their release dates." : "Web版で公開した改善を、実際の公開日とともに載せています。"}</p>
     ${UPDATES.entries.map(entry => `<section class="tstep"><time datetime="${entry.date}">${entry.date}</time>
       <h2>${esc(entry[lang].title)}</h2>
-      <ul>${entry[lang].items.map(item => `<li>${esc(item)}</li>`).join("\n")}</ul>
+      <ul>${entry[lang].items.map(item => `<li>${esc(item)}</li>`).join("\n")}</ul>${updateTermLink(entry, lang)}
     </section>`).join("\n")}
     <p class="tapp"><a class="tbtn" href="/?lang=${lang}">${en ? "Open the interactive dictionary" : "動く図解で用語を探す"}</a></p>
   </article>

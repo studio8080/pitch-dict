@@ -3989,6 +3989,7 @@ function applyLang(l){
   document.querySelector('meta[name="twitter:title"]').content=document.title;
   var ch=_qs(".company h4");if(ch)ch.textContent=lang==="en"?"Koko Kikaku (kokokikaku)":"ここ企画（kokokikaku）";
   document.querySelectorAll(".company .cother .sep").forEach(function(e){e.textContent=lang==="en"?" · ":"・";});
+  var fn=_qs("footer .fnav");if(fn)fn.setAttribute("aria-label",lang==="en"?"Site links":"サイト内リンク");
   document.querySelectorAll("footer .fnav a").forEach(function(a){
     var h=a.getAttribute("href")||"";
     if(h==="/terms/"||h==="/en/terms/"){a.setAttribute("href",lang==="en"?"/en/terms/":"/terms/");a.textContent=lang==="en"?"📚 All terms":"📚 全用語一覧";}

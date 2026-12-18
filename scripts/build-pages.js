@@ -552,7 +552,7 @@ function termPage(t, lang) {
 
     <section class="tstep">
       <h2><span class="snum">1</span>${esc(I18N[lang].m1)}</h2>
-      <p class="tcatch">${catchOf(t, lang)}</p>${t.id === "wallpass" && lang === "ja" ? `
+      <p class="tcatch">${catchOf(t, lang)}</p>${t.id === "dogso" && lang === "ja" ? `<p><a href="#dogso-decision">退場か警告か、判定の考え方を見る</a></p>` : ""}${t.id === "wallpass" && lang === "ja" ? `
       <h3>ワンツーと壁パスは同じ意味？</h3><p>同じ2人の連係を指します。パスを出した選手がすぐに前へ走り、味方からのリターンを受けます。ボールを受けるのが別の選手になる<a href="/terms/thirdman/">「3人目の動き」</a>とは区別します。</p>` : ""}${t.id === "nearfar" && lang === "ja" ? `
       <h3>クロスでは、どちらのポストがニア？</h3><p><a href="/terms/cross/">クロス</a>を上げる選手に近いゴールポストがニアポスト、遠いゴールポストがファーポストです。選手が反対のサイドからクロスを上げると、ニアとファーも入れ替わります。</p>` : ""}
     </section>
@@ -565,7 +565,7 @@ function termPage(t, lang) {
     </section>
 
     <section class="tstep">
-      <h2><span class="snum">3</span>${esc(I18N[lang].m3)}</h2>
+      <h2${t.id === "dogso" && lang === "ja" ? ` id="dogso-decision" style="scroll-margin-top:220px"` : ""}><span class="snum">3</span>${esc(I18N[lang].m3)}</h2>
       <p class="why">${whyOf(t, lang)}</p>
       <div class="usage"><span class="who">${esc(useWhoOf(t, lang))}</span>${useTextOf(t, lang)}</div>
     </section>

@@ -3960,6 +3960,7 @@ function applyLang(l){
   try{localStorage.setItem("pd_lang",lang);}catch(_){}
   document.documentElement.lang=lang;
   q.placeholder=T.search;q.setAttribute("aria-label",T.search);
+  var hc=_qs("#heroDemo .hero-choices");if(hc)hc.setAttribute("aria-label",lang==="en"?"Choose a diagram term":"図解の用語を選ぶ");
   var lb=_qs(".logo b");if(lb&&T.brand)lb.textContent=T.brand;
   var ls=_qs(".logo small");if(ls&&T.brandsub)ls.textContent=T.brandsub;
   var k=_qs(".hero .kicker");if(k)k.textContent=T.kicker;

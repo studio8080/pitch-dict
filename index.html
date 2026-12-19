@@ -3722,8 +3722,13 @@ const TR_EN={
  injury1min:{one:"A player treated on the pitch waits off it briefly before returning.",catch:"“A short spell off the pitch to curb the ‘play-hurt’ ploy.”",why:"A measure against feigning injury to waste time. After on-pitch treatment, the player must <b>wait off the pitch for a set time (about a minute)</b> before returning, cutting the payoff of going down easily (serious injuries and keepers are exceptions).",who:"On broadcasts",text:"“He's been treated, so off he goes — so they'll be down to ten men for a little while.”"},
  adidasball:{one:"The official tournament ball. With a built-in sensor, it also aids precise decisions.",catch:"“A ‘smart’ official ball with a built-in sensor that even helps decisions.”",why:"An official ball made for each tournament. Recent balls have a <b>sensor embedded inside</b>, detecting the instant of contact with high precision to support automated calls like semi-automated offside. Its design and flight are talked about every time.",who:"On broadcasts",text:"“This tournament's adidas ball — its built-in sensor catches even this faint touch.”"}
 };
+let termDialogOpener=null;
 function openModal(id){
   const t=TERMS.find(x=>x.id===id);if(!t)return;
+  if(!mback.classList.contains("open")){
+    const active=document.activeElement;
+    termDialogOpener=qsug.contains(active)?q:active;
+  }
   const c=CAT[t.cat];const en=(lang==="en");const L=I18N[lang];const T=en?TR_EN[t.id]:null;
   const nm=en?esc(t.en):t.name, sub=en?t.name:t.en;
   const catchTxt=(T&&T.catch)?T.catch:t.catch;
@@ -3770,10 +3775,13 @@ function openModal(id){
   mback.scrollTop=0;
   document.body.style.overflow="hidden";
   try{history.replaceState(null,"","#"+id);}catch(_){}
+  modal.querySelector(".close")?.focus({preventScroll:true});
 }
 function closeModal(){
   mback.classList.remove("open");
   document.body.style.overflow="";
+  if(termDialogOpener?.isConnected)termDialogOpener.focus({preventScroll:true});
+  termDialogOpener=null;
   try{history.replaceState(null,"",location.pathname+location.search);}catch(_){}
 }
 mback.addEventListener("click",e=>{if(e.target===mback)closeModal()});

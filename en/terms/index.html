@@ -42,8 +42,14 @@
 <link rel="stylesheet" href="/polish.css?v=20261111b">
 <link rel="stylesheet" href="/pitch-interface.css?v=2">
 <script src="/pitch-interface.js?v=2" defer></script>
+<style>
+  .guide-skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  .guide-skip:focus{position:fixed;top:12px;left:12px;z-index:1500;width:auto;height:auto;clip-path:none;padding:9px 13px;border-radius:7px;background:#fff;color:#172440;outline:3px solid #ffd84d;text-decoration:underline;}
+  @media print{.guide-skip{display:none;}}
+</style>
 </head>
 <body>
+<a class="guide-skip" href="#glossary-start">Skip to glossary</a>
 <!-- 共有グラデーション＆フィルター定義 -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <radialGradient id="gA" cx="32%" cy="28%" r="85%">
@@ -78,7 +84,7 @@
 <main class="wrap tmain tindex">
   <nav class="crumb" aria-label="Breadcrumb"><a href="/en/">PITCH DICTIONARY</a> › <span>All terms</span></nav>
   <article class="tarticle">
-    <h1>Football glossary <small>118 terms</small></h1>
+    <h1 id="glossary-start" tabindex="-1">Football glossary <small>118 terms</small></h1>
     <p class="tlead">Four categories: live commentary, tactics columns, data and stats, and the Laws of the Game. Tap a term for a one-line definition and an <strong>animated tactics board</strong>.</p>
     <p class="taltlang"><a href="/terms/" hreflang="ja">🇯🇵 この用語集を日本語で読む →</a></p>
     <nav class="tjump" aria-label="Categories"><a href="#cat-live" style="--cc:#FF9F1C;--ccd:#B25E00">🎙 Live Commentary（56）</a><a href="#cat-column" style="--cc:#1E96E0;--ccd:#0E6EAF">📝 Column &amp; Analysis（33）</a><a href="#cat-data" style="--cc:#16B368;--ccd:#0C8A4E">📊 Data &amp; Stats（13）</a><a href="#cat-rule" style="--cc:#A94BD1;--ccd:#8A34B4">⚖️ Rules &amp; Referee（16）</a></nav>

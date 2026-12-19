@@ -3834,6 +3834,7 @@ window.addEventListener("hashchange",openFromHash);
 const vzoom=document.getElementById("vzoom"), vzinner=document.getElementById("vzinner");
 let vzScale=1,vzX=0,vzY=0,vzDrag=false,vzSX=0,vzSY=0;
 function vzApply(){const view=vzinner.querySelector(".vz-content");if(view)view.style.transform=`translate(${vzX}px,${vzY}px) scale(${vzScale})`;}
+let vizZoomOpener=null;
 window.openVizZoom=function(e){
   if(e&&e.stopPropagation)e.stopPropagation();
   const source=document.getElementById("vizbox"), draw=VIZ[source?.dataset.vizKey];if(!draw)return;
@@ -3850,12 +3851,16 @@ window.openVizZoom=function(e){
   vzinner.replaceChildren(view);
   source.dataset.paused="true";
   vzScale=1;vzX=0;vzY=0;vzApply();
+  vizZoomOpener=e?.currentTarget || document.activeElement;
   vzoom.classList.add("open");document.body.style.overflow="hidden";
+  vzoom.querySelector(".vzclose").focus({preventScroll:true});
 };
 window.closeVizZoom=function(){
   vzoom.classList.remove("open");vzinner.innerHTML="";
   document.getElementById("vizbox")?.removeAttribute("data-paused");
   document.body.style.overflow=mback.classList.contains("open")?"hidden":"";
+  if(vizZoomOpener?.isConnected)vizZoomOpener.focus({preventScroll:true});
+  vizZoomOpener=null;
 };
 window.vzZoom=function(d){vzScale=Math.min(6,Math.max(1,+(vzScale+d).toFixed(2)));if(vzScale===1){vzX=0;vzY=0;}vzApply();};
 window.vzReset=function(){vzScale=1;vzX=0;vzY=0;vzApply();};
@@ -3868,6 +3873,17 @@ vzinner.addEventListener("pointerup",vzEnd);
 vzinner.addEventListener("pointercancel",vzEnd);
 
 document.addEventListener("keydown",e=>{
+  if(e.key==="Tab" && vzoom.classList.contains("open")){
+    const items=[...vzoom.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]')]
+      .filter(el=>el.tabIndex>=0 && el.getClientRects().length && getComputedStyle(el).visibility==="visible");
+    if(!items.length)return;
+    const active=document.activeElement, first=items[0], last=items[items.length-1];
+    if(!items.includes(active) || (e.shiftKey ? active===first : active===last)){
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+    }
+    return;
+  }
   if(e.key!=="Escape")return;
   if(vzoom.classList.contains("open"))closeVizZoom();
   else if(mback.classList.contains("open"))closeModal();

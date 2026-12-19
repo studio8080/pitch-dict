@@ -657,11 +657,15 @@ function indexPage(lang) {
     : `Four categories: live commentary, tactics columns, data and stats, and the Laws of the Game. Tap a term for a one-line definition and an <strong>animated tactics board</strong>.`;
   const trendHead = lang === "ja" ? "🔥 いま実況・SNSでよく飛び交うワード" : "🔥 Trending in commentary and on social right now";
 
-  return head({ lang, title, desc, url, altUrl, altPath, jsonld, ogType: "website" }) + `
+  const pageHead = head({ lang, title, desc, url, altUrl, altPath, jsonld, ogType: "website" });
+  const englishHead = () => pageHead
+    .replace("</head>", "<style>\n  .guide-skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}\n  .guide-skip:focus{position:fixed;top:12px;left:12px;z-index:1500;width:auto;height:auto;clip-path:none;padding:9px 13px;border-radius:7px;background:#fff;color:#172440;outline:3px solid #ffd84d;text-decoration:underline;}\n  @media print{.guide-skip{display:none;}}\n</style>\n" + "</head>")
+    .replace("<body>\n", "<body>\n" + "<a class=\"guide-skip\" href=\"#glossary-start\">Skip to glossary</a>\n");
+  return (lang === "en" ? englishHead() : pageHead) + `
 <main class="wrap tmain tindex">
   <nav class="crumb" aria-label="${lang === "ja" ? "パンくず" : "Breadcrumb"}"><a href="${homePath(lang)}">${esc(u.crumbHome)}</a> › <span>${esc(u.crumbGlossary)}</span></nav>
   <article class="tarticle">
-    <h1>${lang === "ja" ? "サッカー用語一覧" : "Football glossary"} <small>${lang === "ja" ? `全${n}語` : `${n} terms`}</small></h1>
+    <h1${lang === "en" ? ' id="glossary-start" tabindex="-1"' : ""}>${lang === "ja" ? "サッカー用語一覧" : "Football glossary"} <small>${lang === "ja" ? `全${n}語` : `${n} terms`}</small></h1>
     <p class="tlead">${lead}</p>
     <p class="taltlang"><a href="${altPath}" hreflang="${altLang}">${lang === "ja" ? "🇬🇧 Read the glossary in English →" : "🇯🇵 この用語集を日本語で読む →"}</a></p>
     <nav class="tjump" aria-label="${lang === "ja" ? "カテゴリ" : "Categories"}">${CATS.map((c) => `<a href="#cat-${c}" style="--cc:${CAT[c].col};--ccd:${CAT[c].d}">${esc(catLabel(c, lang))}（${byCat[c].length}）</a>`).join("")}</nav>
@@ -689,8 +693,8 @@ function indexPage(lang) {
 function enLanding() {
   const lang = "en", u = UI.en, n = TERMS.length;
   const url = abs("/en/");
-  const altPath = "/";
-  const altUrl = abs(altPath);
+  const altPath = "/?lang=ja";
+  const altUrl = abs("/");
   const title = 'Football & Soccer Glossary with Animated Diagrams | Pitch Dictionary';
   const desc = `Look up ${n} football and soccer terms, from offside and xG to the half-space. See each definition on an animated tactics board. Read free on the web or try the Android app.`;
   const jsonld = [
@@ -720,7 +724,7 @@ function enLanding() {
   <article class="tarticle">
     <h1>Football and soccer terms, visualized</h1>
     <p class="tlead">Half-space? Negative transition? xG? You don't have to be a football buff. Every one of the <strong>${n} terms</strong> in this glossary comes with its own <strong>animated tactics board</strong>, so you can see what the words mean instead of just reading a definition.</p>
-    <p class="taltlang"><a href="/" hreflang="ja">🇯🇵 日本語版はこちら →</a></p>
+    <p class="taltlang"><a href="${altPath}" hreflang="ja">🇯🇵 日本語版はこちら →</a></p>
 
     <p class="tapp"><a class="tbtn" href="${indexPath("en")}">📚 Browse all ${n} terms →</a></p>
     ${storeLinks(lang)}

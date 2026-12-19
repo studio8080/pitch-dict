@@ -349,6 +349,9 @@ function catBadge(cat, lang) {
   const c = CAT[cat];
   return `<a class="tcat" href="${indexPath(lang)}#cat-${cat}" style="--cc:${c.col};--ccd:${c.d}">${esc(catLabel(cat, lang))}</a>`;
 }
+function currentChip(t, lang) {
+  return `<span class="tchip" aria-current="page" style="--cc:${CAT[t.cat].col};--ccd:${CAT[t.cat].d}"><span>${EMOJI[t.id] || "⚽"}</span>${esc(shortOf(t, lang))}</span>`;
+}
 function chip(t, lang) {
   return `<a class="tchip" href="${termPath(t.id, lang)}" style="--cc:${CAT[t.cat].col};--ccd:${CAT[t.cat].d}"><span>${EMOJI[t.id] || "⚽"}</span>${esc(shortOf(t, lang))}</a>`;
 }
@@ -597,7 +600,7 @@ function termPage(t, lang) {
 
   <aside class="taside">
     <h2 style="--cc:${c.col};--ccd:${c.d}">${esc(u.asideTitle(catLabel(t.cat, lang), sib.length))}</h2>
-    <div class="tchips">${sib.map((s) => chip(s, lang)).join("")}</div>
+    <div class="tchips">${sib.map((s) => lang === "en" && s.id === t.id ? currentChip(s, lang) : chip(s, lang)).join("")}</div>
     <p class="tmore"><a href="${indexPath(lang)}">${esc(u.allTerms(TERMS.length))}</a></p>
   </aside>
 </main>

@@ -3873,8 +3873,9 @@ vzinner.addEventListener("pointerup",vzEnd);
 vzinner.addEventListener("pointercancel",vzEnd);
 
 document.addEventListener("keydown",e=>{
-  if(e.key==="Tab" && vzoom.classList.contains("open")){
-    const items=[...vzoom.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]')]
+  const tabDialog=vzoom.classList.contains("open") ? vzoom : mback.classList.contains("open") ? modal : null;
+  if(e.key==="Tab" && tabDialog){
+    const items=[...tabDialog.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]')]
       .filter(el=>el.tabIndex>=0 && el.getClientRects().length && getComputedStyle(el).visibility==="visible");
     if(!items.length)return;
     const active=document.activeElement, first=items[0], last=items[items.length-1];

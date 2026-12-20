@@ -667,7 +667,7 @@ function indexPage(lang) {
   <article class="tarticle">
     <h1${lang === "en" ? ' id="glossary-start" tabindex="-1"' : ""}>${lang === "ja" ? "サッカー用語一覧" : "Football glossary"} <small>${lang === "ja" ? `全${n}語` : `${n} terms`}</small></h1>
     <p class="tlead">${lead}</p>
-    <p class="taltlang"><a href="${altPath}" hreflang="${altLang}">${lang === "ja" ? "🇬🇧 Read the glossary in English →" : "🇯🇵 この用語集を日本語で読む →"}</a></p>
+    <p class="taltlang"><a href="${altPath}" hreflang="${altLang}">${lang === "ja" ? "🇬🇧 Read the glossary in English →" : "🇯🇵 この用語集を日本語で読む →"}</a></p>${lang === "en" ? '\n    <p><a href="#android-app">Find the Android app on Google Play</a></p>' : ""}
     <nav class="tjump" aria-label="${lang === "ja" ? "カテゴリ" : "Categories"}">${CATS.map((c) => `<a href="#cat-${c}" style="--cc:${CAT[c].col};--ccd:${CAT[c].d}">${esc(catLabel(c, lang))}（${byCat[c].length}）</a>`).join("")}</nav>
 
     <section class="tstep">
@@ -682,7 +682,7 @@ function indexPage(lang) {
       </ul>
     </section>`).join("\n")}
 
-    ${storeLinks(lang)}
+    ${lang === "en" ? storeLinks(lang).replace('<nav class="term-stores" aria-label="Get Pitch Dictionary">', '<nav class="term-stores" id="android-app" tabindex="-1" aria-label="Get Pitch Dictionary">') : storeLinks(lang)}
     <div class="affslot" data-aff="home" data-lang="${lang}" hidden></div>
   </article>
 </main>

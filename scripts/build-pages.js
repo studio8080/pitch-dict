@@ -766,7 +766,7 @@ function enLanding() {
         <dt>Are the diagrams real match footage?</dt>
         <dd>No. Every board is an original SVG animation. No footage or photographs are used.</dd>
         <dt>Does it work offline?</dt>
-        <dd>Once you’ve opened it, your browser keeps the pages, and you can add it to your home screen like an app.</dd>
+        <dd>Pages already cached by this browser may be available offline. Uncached terms and features that require a connection still need internet access.</dd>
       </dl>
     </section>
 

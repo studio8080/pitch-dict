@@ -78,7 +78,13 @@ self.addEventListener("fetch", e => {
           if (r && r.ok) { const cp = r.clone(); caches.open(CACHE).then(c => c.put(req, cp)); }
           return r;
         })
-        .catch(() => caches.match(req).then(m => m || caches.match("/index.html")))
+        .catch(() => caches.match(req).then(m => {
+          if (m) return m;
+          if (!url.pathname.startsWith("/en/terms/")) return caches.match("/index.html");
+          return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page unavailable offline | Pitch Dictionary</title><main><h1>Page unavailable offline</h1><p>This page is not saved in this browser. Check your connection, then reload to try again.</p><p><a href="/en/terms/">English glossary</a></p></main></html>`, {
+            status: 503, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }
+          });
+        }))
     );
     return;
   }

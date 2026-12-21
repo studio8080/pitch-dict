@@ -321,7 +321,7 @@ ${sharedDefs}
 `;
 }
 
-function foot(lang, { showUpdates = false, includeAffiliates = true } = {}) {
+function foot(lang, { showUpdates = false, includeAffiliates = true, enableOffline = false } = {}) {
   const u = UI[lang];
   return `
 <footer class="tf">
@@ -339,7 +339,7 @@ function foot(lang, { showUpdates = false, includeAffiliates = true } = {}) {
 </footer>
 ${includeAffiliates ? '<script src="/affiliates.js?v=20261111b" defer></script>' : ""}
 <!-- koko-ask-chatgpt -->
-<script src="/ask-chatgpt.js?v=3" data-product="pitch" defer></script>
+<script src="/ask-chatgpt.js?v=3" data-product="pitch" defer></script>${enableOffline ? '\n<script>if("serviceWorker" in navigator){ navigator.serviceWorker.register("/sw.js").catch(function(){}); }</script>' : ""}
 </body>
 </html>
 `;
@@ -686,7 +686,7 @@ function indexPage(lang) {
     <div class="affslot" data-aff="home" data-lang="${lang}" hidden></div>
   </article>
 </main>
-` + foot(lang);
+` + foot(lang, { enableOffline: lang === "en" });
 }
 
 /* ---------- 7) 英語トップ（ランディング） ---------- */
@@ -778,7 +778,7 @@ function enLanding() {
     </nav>
   </article>
 </main>
-` + foot("en", { showUpdates: true });
+` + foot("en", { showUpdates: true, enableOffline: true });
 }
 
 /* Public updates describe released Web features only; the two pages share one source. */

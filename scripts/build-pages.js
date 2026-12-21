@@ -164,6 +164,10 @@ const shortOf = (t, lang) => (lang === "ja" ? shortJa(t) : shortEn(t));
 const subOf = (t, lang) => (lang === "ja" ? t.en : t.name);
 const oneOf = (t, lang) => strip(lang === "ja" ? t.one : TR_EN[t.id].one);
 const catchOf = (t, lang) => (lang === "ja" ? t.catch : TR_EN[t.id].catch);
+const pkfkDoubleTouch = {
+  ja: '<p class="why"><b>PKでうっかりボールに2回触れたら？</b><br>両足で同時に蹴ったり、蹴った直後にボールが反対側の足や脚に当たったりした場合です。ほかに反則がなければ、ボールがゴールに入ったときは試合中のPKでもPK戦でも蹴り直します。入らなければ、試合中は守備側の間接FKです。ただし、守備側に明らかな利益があると主審が判断すればプレーを続けます。PK戦では失敗として記録します。 <a href="https://www.theifab.com/laws/latest/the-penalty-kick/">IFAB 第14条</a>・<a href="https://www.theifab.com/laws/latest/determining-the-outcome-of-a-match/">第10条（英語）</a></p>',
+  en: '<p class="why"><b>What if a penalty taker accidentally touches the ball twice?</b><br>This covers kicking with both feet at once or the ball hitting the other foot or leg immediately after the kick. If no other offence occurs and the ball goes in, the kick is retaken, both during a match and in a shootout. If it does not go in, the defending team gets an indirect free kick during a match, unless playing on clearly benefits that team and the referee applies advantage. In a shootout the kick is recorded as a miss. <a href="https://www.theifab.com/laws/latest/the-penalty-kick/">IFAB Law 14</a> · <a href="https://www.theifab.com/laws/latest/determining-the-outcome-of-a-match/">Law 10</a>.</p>',
+};
 const whyOf = (t, lang) => (lang === "ja" ? t.why : TR_EN[t.id].why);
 const useWhoOf = (t, lang) => (lang === "ja" ? t.use.who : (TR_EN[t.id].who || "In commentary"));
 const useTextOf = (t, lang) => (lang === "ja" ? t.use.text : TR_EN[t.id].text);
@@ -570,7 +574,7 @@ function termPage(t, lang) {
     <section class="tstep">
       <h2${t.id === "dogso" && lang === "ja" ? ` id="dogso-decision" style="scroll-margin-top:220px"` : ""}><span class="snum">3</span>${esc(I18N[lang].m3)}</h2>
       <p class="why">${whyOf(t, lang)}</p>
-      <div class="usage"><span class="who">${esc(useWhoOf(t, lang))}</span>${useTextOf(t, lang)}</div>
+      <div class="usage"><span class="who">${esc(useWhoOf(t, lang))}</span>${useTextOf(t, lang)}</div>${t.id === "pkfk" ? String.fromCharCode(10)+"      "+pkfkDoubleTouch[lang] : ""}
     </section>
 
     <div class="affslot" data-aff="term" data-lang="${lang}" data-term="${t.id}" data-cat="${t.cat}" hidden></div>

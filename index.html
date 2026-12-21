@@ -1316,7 +1316,7 @@ const VIZ_TXT={
  "🚗 チームの「ハンドル」":"🚗 The team's ‘steering wheel’",
  "ボランチ＝ポルトガル語で舵・ハンドル。攻守の切り替え役（2枚ならダブルボランチ）":"Volante = Portuguese for ‘wheel’; the pivot (two = a double pivot)",
  "オフサイドライン（後ろから2人目）":"Offside line (2nd-last defender)",
- "🚩 出た瞬間にラインより前＝反則":"🚩 Ahead of the line at the pass = offside",
+ "🚩 パス時にオフサイドの位置":"🚩 Offside position at the pass",
  "⭕ ライン手前ならOK":"⭕ Behind the line is fine",
  "「パスが出た瞬間」の位置で判定。受けた瞬間ではないのがポイント":"Judged at ‘the moment of the pass,’ not on receiving",
  "パスの瞬間、全員で一斉に前へ！":"At the pass, the line steps up as one!",
@@ -2046,7 +2046,7 @@ VIZ.offside=()=>pitch(`
   <line x1="460" y1="20" x2="460" y2="380" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 6"/>
   ${Txt(460,35,"オフサイドライン（後ろから2人目）",{size:11})}
   ${P(510,150,"b")}
-  ${Txt(510,115,"🚩 出た瞬間にラインより前＝反則",{col:"#FFB3AD",size:11.5})}
+  ${Txt(510,115,"🚩 パス時にオフサイドの位置",{col:"#FFB3AD",size:11.5})}
   ${P(430,300,"b")}
   ${Txt(428,340,"⭕ ライン手前ならOK",{col:"#B8F5D5",size:11.5})}
   ${P(300,220,"b")}${Ball(315,228)}
@@ -2974,7 +2974,7 @@ const TERMS=[
 
 /* ---------- ⚖️ ルール・審判編 ---------- */
 {id:"offside",name:"オフサイド（戻りオフサイド）",kana:"おふさいど もどりおふさいど",en:"Offside",cat:"rule",lvl:1,
- one:"パスが出た瞬間、後ろから2人目の守備者より前で受けると反則。",
+ one:"味方がボールに触れたときにオフサイドの位置にいて、その後プレーに関わると反則になることがあります。",
  catch:"「位置と反則は別。味方がボールをプレーした時点の位置を見る」",
  why:"位置を見るのは受けた瞬間ではなく、味方がボールをプレーしたり触れたりした時点です。相手陣内で、頭・胴体・足のいずれかが、ボールと相手ゴールラインから2人目の相手選手の両方よりゴールラインに近いと、オフサイドポジションです。<b>その位置にいるだけでは反則ではなく</b>、ボールに触れたり相手のプレーを妨げたりするなど、プレーに関わったときに反則になります。ゴールキック、スローイン、コーナーキックから直接受けた場合は反則になりません。",
  use:{who:"実況ではこう聞こえる",text:"「決まったか——いや、旗が上がった！ 抜け出しがわずかに早かったようです」"},
@@ -3458,7 +3458,7 @@ function norm(s){return String(s||"").normalize("NFKC").toLowerCase().replace(/[
 const SEARCH_ALIASES={
   press:["プレッシング"],negatrans:["ネガトラ"],positrans:["ポジトラ"],
   xg:["期待ゴール","ゴール期待値"],nearfar:["ニア","ニアポスト","ファー","ファーポスト"],
-  pkfk:["ペナルティキック","フリーキック","FK"],wallpass:["ワンツー","壁パス","one two","give and go"]
+  offside:["後ろから2人目","パスが出た瞬間","second-last defender"],pkfk:["ペナルティキック","フリーキック","FK"],wallpass:["ワンツー","壁パス","one two","give and go"]
 };
 function shortTermName(t){return t.name.split("（")[0].split("／")[0]||t.name.replace(/[（）]/g,"")}
 function searchWords(kw){
@@ -3660,7 +3660,7 @@ const TR_EN={
  highline:{one:"A defensive setting that keeps the last line high up.",catch:"“Push the line up and play the whole match in the opponent's half.”",why:"The higher the line, the more compact the shape and the more the press stays in their half. But <b>covering the vast space behind falls to the keeper and quick CBs</b> — high risk. Knowing one run in behind can blow the game apart is part of the thrill.",who:"Analysts say",text:"“A very high line — their No.9 is eyeing the space behind, so expect a thrilling game.”"},
  counter:{one:"A fast attack right after winning the ball, before the opponent gets set.",catch:"“Sprint through the door that only opens the moment you win it.”",why:"Win it high and it's a <b>short counter</b> (a sprint); win it deep and it's a <b>long counter</b> (a long run). You can lose the possession battle and still win with three counters — that's the beauty of football.",who:"On the call you'll hear",text:"“Won it — counter! Numbers are even — this could be a big chance!”"},
  volante:{one:"A defensive midfielder steering both phases from the base of midfield.",catch:"“Portuguese for ‘steering wheel’ — the role that sets the team's direction.”",why:"Gatekeeper of the space in front of the defence, launch point of distribution in attack — <b>the team's heart</b>. One = an anchor (pivote); two = a double pivot. Perhaps the most-used position word in Japanese broadcasts.",who:"On the call you'll hear",text:"“The volante cuts it out in a great spot and drives forward — that's been their lifeline today.”"},
- offside:{one:"Receiving a pass after being beyond the second-last defender when it was played is an offence.",catch:"“Position and offence are different. Check the position when a teammate plays the ball.”",why:"The position is judged when a teammate plays or touches the ball, not when the player receives it. A player is in an offside position if part of their head, body or feet is in the opponents’ half and closer to the opponents’ goal line than both the ball and the second-last opponent. <b>Being in that position is not an offence on its own.</b> The player must become involved in active play, for example by touching the ball or interfering with an opponent. There is no offside offence when receiving the ball directly from a goal kick, throw-in or corner kick.",who:"On the call you'll hear",text:"“It's in — no, the flag's up! The run was just a fraction early.”"},
+ offside:{one:"A player in an offside position when a teammate touches the ball can be penalised if they then become involved in play.",catch:"“Position and offence are different. Check the position when a teammate plays the ball.”",why:"The position is judged when a teammate plays or touches the ball, not when the player receives it. A player is in an offside position if part of their head, body or feet is in the opponents’ half and closer to the opponents’ goal line than both the ball and the second-last opponent. <b>Being in that position is not an offence on its own.</b> The player must become involved in active play, for example by touching the ball or interfering with an opponent. There is no offside offence when receiving the ball directly from a goal kick, throw-in or corner kick.",who:"On the call you'll hear",text:"“It's in — no, the flag's up! The run was just a fraction early.”"},
  offtrap:{one:"Deliberately stepping the back line up to catch a forward offside.",catch:"“Step the whole line up in unison to leave the forward ‘stranded.’”",why:"Push the line up by just half a metre at the moment of the pass and a clear chance turns into an offence. But <b>if even one player is late stepping up, the trap collapses</b> and gifts a 1v1 with the keeper.",who:"Analysts say",text:"“A superb offside trap — the line moved as one.”"},
  dogso:{one:"Denying a goal or an obvious goal-scoring opportunity by committing an offence.",catch:"The referee judges whether the chance was obvious, then considers how it was stopped.",why:"Under the 2026/27 IFAB Laws, the referee considers the distance to goal, direction of play, likelihood of controlling the ball, and the position and number of attackers and defenders. If a penalty is awarded for an attempt to play or challenge for the ball inside the offender's own penalty area, the player is cautioned. Holding or pulling that denies an obvious chance still results in a sending-off. <a href='https://www.theifab.com/laws/latest/fouls-and-misconduct/'>IFAB Law 12</a>.",who:"On the call you'll hear",text:"“The referee is checking whether the foul denied an obvious chance.”"},
  var:{one:"A video official who assists the referee, and the pitch-side monitor review.",catch:"“It doesn't re-check everything — it only fixes ‘clear errors.’”",why:"It can intervene only on <b>goals, penalties, straight reds and mistaken identity</b>, and only for a “clear and obvious error.” The ref reviewing it himself at the pitch-side monitor is the OFR (on-field review). The final call always rests with the referee.",who:"On the call you'll hear",text:"“The ref has his hand to his ear — VAR check… and he's going to the monitor! An on-field review.”"},

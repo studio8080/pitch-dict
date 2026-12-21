@@ -69,7 +69,7 @@
 - [High Line](https://pitch.kokokikaku.com/en/terms/highline/): A defensive setting that keeps the last line high up.
 - [Counter Attack](https://pitch.kokokikaku.com/en/terms/counter/): A fast attack right after winning the ball, before the opponent gets set.
 - [Volante](https://pitch.kokokikaku.com/en/terms/volante/): A defensive midfielder steering both phases from the base of midfield.
-- [Offside](https://pitch.kokokikaku.com/en/terms/offside/): Receiving a pass after being beyond the second-last defender when it was played is an offence.
+- [Offside](https://pitch.kokokikaku.com/en/terms/offside/): A player in an offside position when a teammate touches the ball can be penalised if they then become involved in play.
 - [Offside Trap](https://pitch.kokokikaku.com/en/terms/offtrap/): Deliberately stepping the back line up to catch a forward offside.
 - [Denying an Obvious Goal-Scoring Opportunity](https://pitch.kokokikaku.com/en/terms/dogso/): “Denying an obvious goal-scoring opportunity” — in principle a straight red.
 - [Video Assistant Referee](https://pitch.kokokikaku.com/en/terms/var/): A video official who assists the referee, and the pitch-side monitor review.
@@ -190,7 +190,7 @@
 - [ハイライン](https://pitch.kokokikaku.com/terms/highline/): 最終ラインを高い位置に保つ守備設定。
 - [カウンター](https://pitch.kokokikaku.com/terms/counter/): ボールを奪った直後、相手が整う前に仕掛ける速攻。
 - [ボランチ](https://pitch.kokokikaku.com/terms/volante/): 中盤の底で攻守の舵取りをする守備的MF。
-- [オフサイド](https://pitch.kokokikaku.com/terms/offside/): パスが出た瞬間、後ろから2人目の守備者より前で受けると反則。
+- [オフサイド](https://pitch.kokokikaku.com/terms/offside/): 味方がボールに触れたときにオフサイドの位置にいて、その後プレーに関わると反則になることがあります。
 - [オフサイドトラップ](https://pitch.kokokikaku.com/terms/offtrap/): DFラインを意図的に上げて、相手FWをオフサイドにする守り方。
 - [DOGSO](https://pitch.kokokikaku.com/terms/dogso/): 「決定的な得点機会の阻止」＝原則一発レッドの反則。
 - [VAR](https://pitch.kokokikaku.com/terms/var/): ビデオ映像で主審を助ける審判と、そのモニター確認手続き。

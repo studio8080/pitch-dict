@@ -3458,7 +3458,7 @@ function norm(s){return String(s||"").normalize("NFKC").toLowerCase().replace(/[
 const SEARCH_ALIASES={
   press:["プレッシング"],negatrans:["ネガトラ"],positrans:["ポジトラ"],
   xg:["期待ゴール","ゴール期待値"],nearfar:["ニア","ニアポスト","ファー","ファーポスト"],
-  offside:["後ろから2人目","パスが出た瞬間","second-last defender"],pkfk:["ペナルティキック","フリーキック","FK"],wallpass:["ワンツー","壁パス","one two","give and go"]
+  offside:["後ろから2人目","パスが出た瞬間","second-last defender"],pkfk:["ペナルティキック","フリーキック","FK","二度蹴り","ダブルタッチ","double touch","double-touch"],wallpass:["ワンツー","壁パス","one two","give and go"]
 };
 function shortTermName(t){return t.name.split("（")[0].split("／")[0]||t.name.replace(/[（）]/g,"")}
 function searchWords(kw){

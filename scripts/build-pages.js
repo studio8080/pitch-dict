@@ -421,8 +421,8 @@ function termPage(t, lang) {
       desc: 'From 2026/27, a substituted player must leave at the nearest line within 10 seconds, or the replacement has to wait a minute. See it on an animated board.'
     },
     volante: {
-      title: 'Volante in football: meaning & position explained | PITCH DICTIONARY',
-      desc: 'Volante is Portuguese for "steering wheel": a defensive midfielder at the base of midfield who steers attack and defence. See the position on an animated board.'
+      title: 'Volante in football: role, single & double pivot | PITCH DICTIONARY',
+      desc: 'Volante means "steering wheel" in Portuguese. Learn the role of a defensive midfielder and the difference between a single pivot and a double pivot.'
     }
   }[t.id] : {
     physcontact: {
@@ -471,8 +471,8 @@ function termPage(t, lang) {
     },
     // 2026-09-25 時点（28日間）: 94表示・平均31.5位。「ボランチ 英語」「ボランチ ポルトガル語」「ボランチ ハンドル」で探されている。
     volante: {
-      title: 'ボランチとは？意味と語源（ポルトガル語でハンドル）・英語での呼び方｜ピッチの辞書',
-      desc: 'ボランチ（Volante）はポルトガル語で「ハンドル」。中盤の底で攻守の舵取りをする守備的MFのことで、英語では defensive midfielder や holding midfielder と呼ばれる。役割を動く戦術ボードで図解。'
+      title: 'ボランチとは？役割・語源とダブルボランチ（ドブレピボーテ）｜ピッチの辞書',
+      desc: 'ボランチは中盤の底で攻守をつなぐ守備的MF。1人のアンカーと2人のダブルボランチ（ドブレピボーテ）の違いを解説。語源はポルトガル語で「ハンドル」、英語では defensive midfielder や holding midfielder。'
     },
     // 2026-09-25 時点（28日間）: 29表示・平均11.4位。「飲水タイム 英語」で探されている。
     hydration: {

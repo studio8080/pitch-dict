@@ -581,7 +581,7 @@ function termPage(t, lang) {
 
     ${rel.length ? `<section class="tstep">
       <h2>${esc(I18N[lang].mRel)}</h2>
-      <div class="tchips">${rel.map((r) => chip(r, lang)).join("")}</div>
+      <div class="tchips">${rel.map((r) => chip(r, lang)).join("")}${t.id === "longthrow" ? (lang === "en" ? '<a class="tchip" href="/en/terms/count5/" style="--cc:#FF9F1C;--ccd:#B25E00"><span>⏱</span>Countdown for a delayed throw-in</a>' : '<a class="tchip" href="/terms/count5/" style="--cc:#FF9F1C;--ccd:#B25E00"><span>⏱</span>スローインを遅らせたときの5秒</a>') : ""}</div>
     </section>` : ""}
 
     ${storeLinks(lang)}

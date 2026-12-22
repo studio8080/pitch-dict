@@ -3595,7 +3595,8 @@ q.addEventListener("keydown",e=>{
     q.setAttribute("aria-activedescendant",options[sugActive].id);
   }
   else if(e.key==="Enter"){const f=qsug.querySelector('button[aria-selected="true"]')||qsug.querySelector("button");if(f){e.preventDefault();f.click();}}
-  else if(e.key==="Escape"||e.key==="Tab"){hideSug();}
+  else if(e.key==="Escape"){if(qsug.classList.contains("show")){e.preventDefault();hideSug();}}
+  else if(e.key==="Tab"){hideSug();}
 });
 qclear.addEventListener("click",()=>{q.value="";suggest();render();q.focus();});
 document.addEventListener("click",e=>{if(!e.target.closest(".search"))hideSug();});

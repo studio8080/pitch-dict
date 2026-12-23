@@ -1330,8 +1330,8 @@ const VIZ_TXT={
  "・ボールを保持・コントロールできる可能性":"• Likelihood of gaining or keeping control",
  "↑ 状況を総合して決定機だったか判断":"↑ Consider these together to judge the chance",
  "ピッチ脇のモニター":"Pitch-side monitor",
- "ゴール・PK・退場・人違いの":"For goals, pens, reds, mistaken identity",
- "「はっきりした間違い」だけ介入":"Intervenes only on a ‘clear error’",
+ "VARが主審の判定を支援":"VAR assists the referee",
+ "見直せる場面は規則で限定":"Only specified incidents are reviewable",
  "主審が画面を確認しに行くのが":"The ref going to check the screen is",
  "OFR（オン・フィールド・レビュー）":"the OFR (On-Field Review)",
  "最終決定はいつも主審 👨‍⚖️":"The final call is always the ref's 👨‍⚖️",
@@ -2084,8 +2084,8 @@ VIZ.var=()=>`<svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg">
   ${Txt(170,125,"📺 REVIEW",{size:16,col:"#BDE9FF"})}
   <rect x="135" y="190" width="70" height="10" rx="3" fill="#22314F"/>
   ${Txt(170,230,"ピッチ脇のモニター",{size:11.5,col:"#8FA0B8"})}
-  ${Txt(430,90,"ゴール・PK・退場・人違いの",{size:13.5})}
-  ${Txt(430,118,"「はっきりした間違い」だけ介入",{size:13.5,col:"#FFE9A8"})}
+  ${Txt(430,90,"VARが主審の判定を支援",{size:13.5})}
+  ${Txt(430,118,"見直せる場面は規則で限定",{size:13.5,col:"#FFE9A8"})}
   ${Txt(430,170,"主審が画面を確認しに行くのが",{size:13.5})}
   ${Txt(430,198,"OFR（オン・フィールド・レビュー）",{size:13.5,col:"#BDE9FF"})}
   ${Txt(430,250,"最終決定はいつも主審 👨‍⚖️",{size:13,col:"#CE93D8"})}
@@ -2994,8 +2994,8 @@ const TERMS=[
  viz:"dogso",rel:["var","adv"]},
 {id:"var",name:"VAR／OFR",kana:"ばーる おーえふあーる",en:"Video Assistant Referee / On-Field Review",cat:"rule",lvl:1,
  one:"ビデオ映像で主審を助ける審判と、そのモニター確認手続き。",
- catch:"「全部は見直さない。“はっきりした間違い”だけ直すビデオ審判」",
- why:"介入できるのは<b>得点・PK・一発退場・人違い</b>の4場面で、かつ「はっきりとした明白な間違い」のみ。主審がピッチ脇のモニターを自分で確認しに行くのがOFR。最終決定権はあくまで主審にあります。",
+ catch:"「何でも見直すわけではない。規則で限られた場面で主審を支援」",
+ why:"2026/27年版の競技規則では、VARは得点かどうか、PKかどうか、退場、人違いに関する<b>明白な誤りや重大な見逃し</b>で主審を支援します。退場には明らかに誤って出された2枚目の警告によるものも含まれますが、2枚目の警告に当たりうる反則を見逃しただけでは対象になりません。競技会が採用した場合は、明らかに誤って与えたCKを再開を遅らせずすぐ訂正できるときも対象です。スローインやゴールキックの判定自体を見直す制度ではありません。主審がピッチ脇で映像を確認するのがOFRで、VARからの情報だけで判断するレビューもあります。最終判定は主審が下します。<a href='https://www.jfa.jp/laws/soccer/2026_27/var/'>JFA競技規則 VARの実施手順</a>。",
  use:{who:"実況ではこう聞こえる",text:"「主審、耳に手を当てています。VARチェック中……OFRへ！ モニターに向かいます」"},
  viz:"var",rel:["offside","dogso"]},
 {id:"adv",name:"アドバンテージ",kana:"あどばんてーじ",en:"Advantage",cat:"rule",lvl:1,
@@ -3674,7 +3674,7 @@ const TR_EN={
  offside:{one:"A player in an offside position when a teammate touches the ball can be penalised if they then become involved in play.",catch:"“Position and offence are different. Check the position when a teammate plays the ball.”",why:"The position is judged when a teammate plays or touches the ball, not when the player receives it. A player is in an offside position if part of their head, body or feet is in the opponents’ half and closer to the opponents’ goal line than both the ball and the second-last opponent. <b>Being in that position is not an offence on its own.</b> The player must become involved in active play, for example by touching the ball or interfering with an opponent. There is no offside offence when receiving the ball directly from a goal kick, throw-in or corner kick.",who:"On the call you'll hear",text:"“It's in — no, the flag's up! The run was just a fraction early.”"},
  offtrap:{one:"Deliberately stepping the back line up to catch a forward offside.",catch:"“Step the whole line up in unison to leave the forward ‘stranded.’”",why:"Push the line up by just half a metre at the moment of the pass and a clear chance turns into an offence. But <b>if even one player is late stepping up, the trap collapses</b> and gifts a 1v1 with the keeper.",who:"Analysts say",text:"“A superb offside trap — the line moved as one.”"},
  dogso:{one:"Denying a goal or an obvious goal-scoring opportunity by committing an offence.",catch:"The referee judges whether the chance was obvious, then considers how it was stopped.",why:"Under the 2026/27 IFAB Laws, the referee considers the distance to goal, direction of play, likelihood of controlling the ball, and the position and number of attackers and defenders. If a penalty is awarded for an attempt to play or challenge for the ball inside the offender's own penalty area, the player is cautioned. Holding or pulling that denies an obvious chance still results in a sending-off. <a href='https://www.theifab.com/laws/latest/fouls-and-misconduct/'>IFAB Law 12</a>.",who:"On the call you'll hear",text:"“The referee is checking whether the foul denied an obvious chance.”"},
- var:{one:"A video official who assists the referee, and the pitch-side monitor review.",catch:"“It doesn't re-check everything — it only fixes ‘clear errors.’”",why:"It can intervene only on <b>goals, penalties, straight reds and mistaken identity</b>, and only for a “clear and obvious error.” The ref reviewing it himself at the pitch-side monitor is the OFR (on-field review). The final call always rests with the referee.",who:"On the call you'll hear",text:"“The ref has his hand to his ear — VAR check… and he's going to the monitor! An on-field review.”"},
+ var:{one:"A video official who assists the referee, and the pitch-side monitor review.",catch:"“Not everything is reviewable. VAR helps the referee in specified situations.”",why:"Under the 2026/27 Laws, VAR can assist with <b>clear errors or serious missed incidents</b> concerning goals, penalties, red cards or mistaken identity. A sending-off from a clearly wrong second yellow can be reviewed; a potential second caution that was never shown cannot be reviewed on that basis alone. Competitions may also allow a clearly wrong corner award to be corrected immediately, without delaying the restart. This option does not cover throw-in or goal-kick decisions themselves. An on-field review (OFR) is when the referee watches the replay at the pitch-side monitor; there can also be a VAR-only review. The final decision remains with the referee. <a href='https://www.theifab.com/laws/latest/video-assistant-referee-var-protocol/'>IFAB VAR protocol</a>.",who:"On the call you'll hear",text:"“The ref has his hand to his ear — VAR check… and he's going to the monitor! An on-field review.”"},
  adv:{one:"Not blowing for a foul when letting play go on favours the team that was fouled.",catch:"“Even on a foul, if playing on is better, the game isn't stopped.”",why:"Sometimes stopping play <b>actually rescues the fouling team</b>. So the ref sweeps both arms forward — “play on!” He can also go back and show a card once the attack is over.",who:"On the call you'll hear",text:"“He's fouled — advantage! Play carries on!”"},
  golasso:{one:"A stunning goal that makes you shout out loud.",catch:"“No explanation needed — a ‘work of art’ that gets everyone on their feet.”",why:"From Spanish golazo (a huge goal). A knuckleball from distance, a crisp volley, a mazy solo run — <b>the form doesn't matter, only that the goal is a class apart</b>. On social media, “absolute golazo” is the standard praise.",who:"On the call / on social media",text:"“Whoaaa, it's in! GOLAZO!! An outrageous goal!”"},
  kamada1mm:{one:"The equaliser vs the Netherlands at the 2026 WC that grazed Kamada's head by a millimetre.",catch:"“Just a ‘1mm’ touch on the head — yet all by design.”",why:"From Ito's corner, Ogawa's header just grazed Kamada's head and went in. It looks lucky, but Kamada was <b>blocking Van Dijk to free a team-mate</b>. It came from a designed set piece — and, echoing ‘Mitoma's 1mm’ at the 2022 World Cup, it went viral on social media.",who:"On social media",text:"“Kamada's 1mm lol — the photo makes it look like the ball's sitting on his head, too funny.”"},

@@ -3457,6 +3457,7 @@ const SADBALL=`<svg viewBox="0 0 130 130" xmlns="http://www.w3.org/2000/svg" ari
 function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function norm(s){return String(s||"").normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-96)).replace(/[・･]/g,"")}
 const SEARCH_ALIASES={
+  dogso:["決定機阻止","得点または決定的な得点の機会の阻止","決定的得点機会阻止","得点機会の阻止"],
   count5:["ゴールキックの5秒","goal kick countdown"],
   press:["プレッシング"],negatrans:["ネガトラ"],positrans:["ポジトラ"],
   xg:["期待ゴール","ゴール期待値"],nearfar:["ニア","ニアポスト","ファー","ファーポスト"],

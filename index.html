@@ -3586,7 +3586,7 @@ function suggest(){
   const kw=q.value.trim();
   qclear.classList.toggle("show",!!kw);
   if(!kw){hideSug();return;}
-  const list=matchingTerms(kw).slice(0,8);
+  const list=matchingTerms(kw).filter(t=>filter==="all"||t.cat===filter).slice(0,8);
   if(!list.length){hideSug();return;}
   sugActive=-1;q.removeAttribute("aria-activedescendant");
   qsug.innerHTML=list.map(t=>`<button id="qs-${t.id}" type="button" role="option" aria-selected="false" onclick="qJump('${t.id}')"><span class="qs-cat" style="color:${CAT[t.cat].d}">${CAT[t.cat].label.split(" ")[0]}</span><span class="qs-name">${esc(shortTermName(t))}</span><span class="qs-en">${esc(t.en)}</span></button>`).join("");

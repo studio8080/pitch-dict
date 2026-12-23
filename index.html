@@ -3472,7 +3472,7 @@ function searchWords(kw){
 function searchNames(t){return [t.name,t.kana,t.en].concat(SEARCH_ALIASES[t.id]||[])}
 function matches(t,kw){
   const words=searchWords(kw);if(!words.length)return true;
-  const fields=searchNames(t).concat(t.one).map(norm);
+  const fields=searchNames(t).concat(t.one,lang==="en"&&TR_EN[t.id]&&TR_EN[t.id].one?TR_EN[t.id].one:"").map(norm);
   return words.every(word=>fields.some(field=>field.includes(word)));
 }
 function matchingTerms(kw){

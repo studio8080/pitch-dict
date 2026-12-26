@@ -67,7 +67,7 @@ test('all generated term pages preserve canonical/hreflang, readable definitions
     if(lang==='ja'&&['arrow','wallpass'].includes(term.id))assert.equal(newDate,'2026-11-11');
     else if(lang==='ja'&&term.id==='nearfar')assert.equal(newDate,'2026-11-24');
     else if(term.id==='dogso')assert.equal(newDate,'2026-12-07');
-    else if(lang==='ja'&&['layoff','volante','gegen'].includes(term.id))assert.equal(newDate,'2026-12-26');
+    else if(lang==='ja'&&Object.hasOwn(require('./reading-examples.json'),term.id))assert.equal(newDate,'2026-12-26');
     else if(['physcontact','gegen'].includes(term.id))assert.equal(newDate,'2026-12-15');
     else assert.equal(newDate,oldDate,'unrelated content date changed: '+relative);
   }
@@ -107,5 +107,22 @@ test('contact and counter-pressing keep the rule and the tactical examples disti
       assert.ok(html.match(/<p class="why">([\s\S]*?)<\/p>/)[1].includes(ref));
       assert.doesNotMatch(html,/肩と肩＝正当|肩同士のチャージは正当|背後から＝ファウル|Shoulder to shoulder = fair|from behind = foul|5秒以内に全員|within 5 seconds mob/i);
     }
+  }
+});
+
+test('13 match examples link to relevant Japanese entries without changing the English terms',()=>{
+  const refs=require('./reading-examples.json');
+  assert.equal(Object.keys(refs).length,13);
+  for (const [id,ex] of Object.entries(refs)){
+    const read=rel=>fs.readFileSync(path.join(root,rel,'index.html'),'utf8');
+    const html=read('terms/'+id);
+    const examples=html.match(/<section class="tstep reading-example">[\s\S]*?<\/section>/g);
+    assert.equal(examples?.length,1,id);
+    assert.ok(examples[0].includes(ex.heading));
+    assert.ok(examples[0].includes('<a href="/terms/'+ex.id+'/">'+ex.link+'</a>'));
+    assert.notEqual(id,ex.id);
+    assert.ok(read('terms/'+ex.id).includes('<h1>'));
+    assert.ok(!read('en/terms/'+id).includes('reading-example'));
+    assert.ok(html.indexOf('reading-example')>html.indexOf('class="viz"'));
   }
 });

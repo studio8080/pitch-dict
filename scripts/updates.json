@@ -1,6 +1,22 @@
 {
-  "modified": "2026-12-18",
+  "modified": "2026-12-26",
   "entries": [
+    {
+      "date": "2026-12-26",
+      "relatedTerm": "press",
+      "ja": {
+        "title": "守備の見分け方など、13の用語にプレーの例を追加しました",
+        "items": [
+          "ハイプレスとゲーゲンプレス、スルーパスと裏抜けなど、同じ場面を別の視点から見た例を加えました。文中のリンクから、関連する用語の図を開けます。"
+        ]
+      },
+      "en": {
+        "title": "Match examples for 13 Japanese entries",
+        "items": [
+          "See how a high press can also be a counter-press, or follow a through pass from the viewpoint of the runner. Each example links to another illustrated term."
+        ]
+      }
+    },
     {
       "date": "2026-12-18",
       "relatedTerm": "golasso",

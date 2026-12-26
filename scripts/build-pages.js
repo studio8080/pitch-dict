@@ -187,6 +187,16 @@ try { lastmod = execSync("git log -1 --format=%cs -- index.html", { cwd: ROOT })
 
 // UI/search fixes do not revise every term's explanation. Preserve its known content date.
 const CONTENT_UPDATED = {
+  "terms/press": "2026-12-26",
+  "terms/pressback": "2026-12-26",
+  "terms/counter": "2026-12-26",
+  "terms/through": "2026-12-26",
+  "terms/uranuke": "2026-12-26",
+  "terms/clear": "2026-12-26",
+  "terms/secondball": "2026-12-26",
+  "terms/thirdman": "2026-12-26",
+  "terms/anchor": "2026-12-26",
+  "terms/supersub": "2026-12-26",
   "terms/layoff": "2026-12-26",
   "terms/volante": "2026-12-26",
   "terms/physcontact": "2026-12-15",
@@ -363,6 +373,16 @@ function chip(t, lang) {
 }
 
 /* ---------- 5) 用語ページ ---------- */
+const readingExamples = require('./reading-examples.json');
+function readingExample(id, lang) {
+  if (lang !== 'ja' || !Object.hasOwn(readingExamples, id)) return '';
+  const ex = readingExamples[id];
+  if (!TERMS.some(term => term.id === ex.id) || id === ex.id) throw Error('Invalid term reference in ' + id);
+  const link = '<a href="' + esc(termPath(ex.id, lang)) + '">' + esc(ex.link) + '</a>';
+  return '\n    <section class="tstep reading-example"><h2>' + esc(ex.heading) + '</h2>' +
+    '<p class="why">' + esc(ex.before) + link + esc(ex.after) + '</p></section>';
+}
+
 function termPage(t, lang) {
   const u = UI[lang];
   const c = CAT[t.cat];
@@ -427,6 +447,26 @@ function termPage(t, lang) {
       desc: 'Volante means "steering wheel" in Portuguese. Learn the role of a defensive midfielder and the difference between a single pivot and a double pivot.'
     }
   }[t.id] : {
+    press: {
+      title: 'ハイプレスとは？サッカーで奪いに行く位置と動きを図解｜ピッチの辞書',
+      desc: 'ハイプレスは相手ゴールに近い位置で、味方と連動してボールを奪いに行く守備。GKからのパスを追う場面で、ゲーゲンプレスとの違いを説明します。'
+    },
+    through: {
+      title: 'スルーパスとは？どこに出すのか、裏抜けとの違いを図解｜ピッチの辞書',
+      desc: 'スルーパスは味方が走り込むスペースに送るパス。中盤の選手がボールを出す先と、FWが守備ラインの裏へ走り出すタイミングを図で追います。'
+    },
+    uranuke: {
+      title: 'サッカーの裏抜けとは？FWが走る位置とタイミングを図解｜ピッチの辞書',
+      desc: '裏抜けは相手の守備ラインの背後に走り込む動き。FWが走る方向、スルーパスとの関係、パスを受けなくても味方にスペースが生まれる場面を解説します。'
+    },
+    clear: {
+      title: 'サッカーのクリアとは？ゴール前でボールを逃がす方向を図解｜ピッチの辞書',
+      desc: 'クリアはゴール前の危険を避けるためボールを遠くへ出すプレー。相手のクロスを跳ね返す場面で、蹴る方向とセカンドボールの行方を解説します。'
+    },
+    secondball: {
+      title: 'セカンドボールとは？サッカーでこぼれ球を拾う動きを図解｜ピッチの辞書',
+      desc: 'セカンドボールは、競り合いの後などにどちらの選手も保持していないこぼれ球。ヘディングで跳ね返した後の落下点と、中盤の選手の動きを解説します。'
+    },
     physcontact: {
       title: "フィジカルコンタクトとは？肩の接触と反則の違い｜ピッチの辞書",
       desc: "サッカーのフィジカルコンタクトは、競り合いなどで選手の体が触れ合うこと。肩同士でも反則になるのはどんなときか、ボールとの距離と当たり方を図で見比べます。"
@@ -577,7 +617,7 @@ function termPage(t, lang) {
       <h2${t.id === "dogso" && lang === "ja" ? ` id="dogso-decision" style="scroll-margin-top:220px"` : ""}><span class="snum">3</span>${esc(I18N[lang].m3)}</h2>
       <p class="why">${whyOf(t, lang)}</p>
       <div class="usage"><span class="who">${esc(useWhoOf(t, lang))}</span>${useTextOf(t, lang)}</div>${t.id === "pkfk" ? String.fromCharCode(10)+"      "+pkfkDoubleTouch[lang] : ""}
-    </section>
+    </section>${readingExample(t.id, lang)}
 
     <div class="affslot" data-aff="term" data-lang="${lang}" data-term="${t.id}" data-cat="${t.cat}" hidden></div>
 

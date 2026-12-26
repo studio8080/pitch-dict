@@ -67,6 +67,7 @@ test('all generated term pages preserve canonical/hreflang, readable definitions
     if(lang==='ja'&&['arrow','wallpass'].includes(term.id))assert.equal(newDate,'2026-11-11');
     else if(lang==='ja'&&term.id==='nearfar')assert.equal(newDate,'2026-11-24');
     else if(term.id==='dogso')assert.equal(newDate,'2026-12-07');
+    else if(lang==='ja'&&['layoff','volante','gegen'].includes(term.id))assert.equal(newDate,'2026-12-26');
     else if(['physcontact','gegen'].includes(term.id))assert.equal(newDate,'2026-12-15');
     else assert.equal(newDate,oldDate,'unrelated content date changed: '+relative);
   }

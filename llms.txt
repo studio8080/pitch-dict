@@ -71,7 +71,7 @@
 - [Volante](https://pitch.kokokikaku.com/en/terms/volante/): A defensive midfielder steering both phases from the base of midfield.
 - [Offside](https://pitch.kokokikaku.com/en/terms/offside/): A player in an offside position when a teammate touches the ball can be penalised if they then become involved in play.
 - [Offside Trap](https://pitch.kokokikaku.com/en/terms/offtrap/): Deliberately stepping the back line up to catch a forward offside.
-- [Denying an Obvious Goal-Scoring Opportunity](https://pitch.kokokikaku.com/en/terms/dogso/): “Denying an obvious goal-scoring opportunity” — in principle a straight red.
+- [Denying an Obvious Goal-Scoring Opportunity](https://pitch.kokokikaku.com/en/terms/dogso/): Denying a goal or an obvious goal-scoring opportunity by committing an offence.
 - [Video Assistant Referee](https://pitch.kokokikaku.com/en/terms/var/): A video official who assists the referee, and the pitch-side monitor review.
 - [Advantage](https://pitch.kokokikaku.com/en/terms/adv/): Not blowing for a foul when letting play go on favours the team that was fouled.
 - [Golazo](https://pitch.kokokikaku.com/en/terms/golasso/): A stunning goal that makes you shout out loud.
@@ -192,7 +192,7 @@
 - [ボランチ](https://pitch.kokokikaku.com/terms/volante/): 中盤の底で攻守の舵取りをする守備的MF。
 - [オフサイド](https://pitch.kokokikaku.com/terms/offside/): 味方がボールに触れたときにオフサイドの位置にいて、その後プレーに関わると反則になることがあります。
 - [オフサイドトラップ](https://pitch.kokokikaku.com/terms/offtrap/): DFラインを意図的に上げて、相手FWをオフサイドにする守り方。
-- [DOGSO](https://pitch.kokokikaku.com/terms/dogso/): 「決定的な得点機会の阻止」＝原則一発レッドの反則。
+- [DOGSO](https://pitch.kokokikaku.com/terms/dogso/): 反則でゴール、または決定的な得点の機会を阻止すること。
 - [VAR](https://pitch.kokokikaku.com/terms/var/): ビデオ映像で主審を助ける審判と、そのモニター確認手続き。
 - [アドバンテージ](https://pitch.kokokikaku.com/terms/adv/): 反則があっても、流した方が攻撃側に有利なら笛を吹かないこと。
 - [ゴラッソ](https://pitch.kokokikaku.com/terms/golasso/): 思わず叫んでしまうレベルのスーパーゴール。

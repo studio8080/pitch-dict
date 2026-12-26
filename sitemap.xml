@@ -23,10 +23,10 @@
   <url><loc>https://pitch.kokokikaku.com/terms/falsesb/</loc><lastmod>2026-10-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://pitch.kokokikaku.com/terms/negatrans/</loc><lastmod>2026-10-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://pitch.kokokikaku.com/terms/positrans/</loc><lastmod>2026-10-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://pitch.kokokikaku.com/terms/gegen/</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://pitch.kokokikaku.com/terms/gegen/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://pitch.kokokikaku.com/terms/buildup/</loc><lastmod>2026-10-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://pitch.kokokikaku.com/terms/overload/</loc><lastmod>2026-10-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://pitch.kokokikaku.com/terms/layoff/</loc><lastmod>2026-10-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://pitch.kokokikaku.com/terms/layoff/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://pitch.kokokikaku.com/terms/thirdman/</loc><lastmod>2026-10-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://pitch.kokokikaku.com/terms/anchor/</loc><lastmod>2026-10-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://pitch.kokokikaku.com/terms/storming/</loc><lastmod>2026-10-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -60,7 +60,7 @@
   <url><loc>https://pitch.kokokikaku.com/terms/pin/</loc><lastmod>2026-10-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://pitch.kokokikaku.com/terms/highline/</loc><lastmod>2026-10-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://pitch.kokokikaku.com/terms/counter/</loc><lastmod>2026-10-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://pitch.kokokikaku.com/terms/volante/</loc><lastmod>2026-10-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://pitch.kokokikaku.com/terms/volante/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://pitch.kokokikaku.com/terms/offside/</loc><lastmod>2026-10-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://pitch.kokokikaku.com/terms/offtrap/</loc><lastmod>2026-10-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://pitch.kokokikaku.com/terms/dogso/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -241,6 +241,6 @@
   <url><loc>https://pitch.kokokikaku.com/en/terms/injury1min/</loc><lastmod>2026-10-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://pitch.kokokikaku.com/en/terms/adidasball/</loc><lastmod>2026-10-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://pitch.kokokikaku.com/privacy.html</loc><lastmod>2026-12-04</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://pitch.kokokikaku.com/updates/</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://pitch.kokokikaku.com/en/updates/</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://pitch.kokokikaku.com/updates/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://pitch.kokokikaku.com/en/updates/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
 </urlset>
